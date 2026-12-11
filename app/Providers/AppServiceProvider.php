@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\Payment\MidtransGateway;
 use App\Services\Payment\PaymentGateway;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -54,5 +55,16 @@ class AppServiceProvider extends ServiceProvider
         if (! array_key_exists('layouts', $hints)) {
             View::addNamespace('layouts', resource_path('views'));
         }
+
+        /*
+         * Paginasi memakai tampilan PRIM sendiri.
+         *
+         * Tampilan bawaan Laravel memakai warna abu-abu beserta varian gelap,
+         * sehingga pada latar ungu katalog nomor halaman ada yang tidak terbaca.
+         * Tampilan PRIM juga menampilkan keterangan rentang data dalam Bahasa
+         * Indonesia serta tombol panah yang seragam.
+         */
+        Paginator::defaultView('vendor.pagination.prim');
+        Paginator::defaultSimpleView('vendor.pagination.prim');
     }
 }

@@ -5,13 +5,13 @@ namespace Modules\Admin\Livewire;
 use App\Enums\Role;
 use App\Enums\UserStatus;
 use App\Models\User;
+use App\Support\WithPrimPagination;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Number;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Pengelolaan pengguna platform: pencarian, penyaringan peran, dan
@@ -24,7 +24,7 @@ use Livewire\WithPagination;
 #[Title('Kelola Pengguna')]
 class UserManager extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     public string $search = '';
 

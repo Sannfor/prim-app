@@ -5,13 +5,13 @@ namespace Modules\Catalog\Livewire;
 use App\Models\Category;
 use App\Models\Provider;
 use App\Models\Service;
+use App\Support\WithPrimPagination;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Katalog layanan premium PRIM dengan pencarian, filter, dan pengurutan.
@@ -23,7 +23,7 @@ use Livewire\WithPagination;
 #[Title('Katalog Layanan')]
 class ServiceList extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     /**
      * Kata kunci pencarian pada nama, tagline, atau deskripsi layanan.

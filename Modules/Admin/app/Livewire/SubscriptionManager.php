@@ -4,13 +4,13 @@ namespace Modules\Admin\Livewire;
 
 use App\Enums\SubscriptionStatus;
 use App\Models\Subscription;
+use App\Support\WithPrimPagination;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Number;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Pemantauan seluruh langganan pelanggan.
@@ -24,7 +24,7 @@ use Livewire\WithPagination;
 #[Title('Manajemen Langganan')]
 class SubscriptionManager extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     /**
      * Penyaring kondisi langganan: aktif, akan berakhir, berakhir, atau kosong

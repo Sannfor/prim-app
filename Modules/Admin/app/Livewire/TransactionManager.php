@@ -7,13 +7,13 @@ use App\Models\Transaction;
 use App\Services\BuyerNotificationService;
 use App\Services\RefundService;
 use App\Services\TransactionService;
+use App\Support\WithPrimPagination;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 use Illuminate\Support\Number;
 
 /**
@@ -28,7 +28,7 @@ use Illuminate\Support\Number;
 #[Title('Kelola Transaksi')]
 class TransactionManager extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     #[Url(as: 'status', history: true)]
     public string $status = '';

@@ -36,6 +36,14 @@ const token = arg('token');
 const password = arg('password', 'password');
 const width = Number(arg('width', '1440'));
 
+/**
+ * Selektor tambahan yang gaya terhitungnya ingin diperiksa.
+ * Contoh: --sel=".prim-btn"
+ */
+const selektorGaya = process.argv
+    .filter((a) => a.startsWith('--sel='))
+    .map((a) => a.slice('--sel='.length));
+
 async function waitForPort(timeoutMs = 30000) {
     const batas = Date.now() + timeoutMs;
 
@@ -134,6 +142,11 @@ try {
         width, height: 1000, deviceScaleFactor: 1, mobile: false,
     });
 
+    // Samakan dengan pengambilan gambar: paksa skema warna terang.
+    await cdp.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-color-scheme', value: 'light' }],
+    });
+
     if (cookie) {
         const host = new URL(target).hostname;
 
@@ -151,6 +164,11 @@ try {
     await cdp.send('Page.navigate', { url: target });
     await new Promise((r) => setTimeout(r, 3500));
 
+    // Selektor yang gayanya ingin diperiksa diteruskan ke dalam halaman.
+    await cdp.send('Runtime.evaluate', {
+        expression: `window.__SEL = ${JSON.stringify(selektorGaya)};`,
+    });
+
     const ekspresi = `(() => {
         const ukur = (sel) => {
             const el = document.querySelector(sel);
@@ -166,6 +184,8 @@ try {
             ['aside   ', 'aside'],
             ['isi     ', 'main'],
             ['judul   ', 'main h1'],
+            ['anak-1  ', 'main > *'],
+            ['anak-2  ', 'main > *:nth-child(2)'],
         ];
 
         const hasil = {};
@@ -191,10 +211,36 @@ try {
             elemen: hasil,
             tinggiKartu: kartu,
             posisiTombol: tombol,
+            gaya: (window.__SEL ?? []).map((sel) => ({
+                sel,
+                cocok: [...document.querySelectorAll(sel)].slice(0, 4).map((el) => {
+                    const s = getComputedStyle(el);
+                    const r = el.getBoundingClientRect();
+                    return {
+                        tag: el.tagName.toLowerCase(),
+                        teks: (el.textContent ?? '').trim().slice(0, 40),
+                        warna: s.color,
+                        latar: s.backgroundColor,
+                        ukuran: s.fontSize,
+                        opacity: s.opacity,
+                        display: s.display,
+                        lebar: Math.round(r.width),
+                        tinggi: Math.round(r.height),
+                    };
+                }),
+            })),
         };
     })()`;
 
     const jawab = await cdp.send('Runtime.evaluate', { expression: ekspresi, returnByValue: true });
+
+    if (jawab.exceptionDetails) {
+        console.error('Ekspresi pengukuran gagal:', jawab.exceptionDetails.text);
+        console.error(jawab.exceptionDetails.exception?.description ?? '');
+
+        throw new Error('Pengukuran tidak dapat dijalankan.');
+    }
+
     const data = jawab.result.value;
 
     console.log(`URL        : ${target}`);
@@ -221,6 +267,20 @@ try {
 
         console.log(`  tombol "Pesan": ${atas.join(', ')}`);
         console.log(`  sejajar       : ${sejajar ? 'YA' : 'TIDAK'}`);
+    }
+
+    // Gaya terhitung untuk selektor tambahan.
+    for (const grup of data.gaya ?? []) {
+        console.log('');
+        console.log(`  selektor: ${grup.sel}  (${grup.cocok.length} elemen)`);
+
+        for (const el of grup.cocok) {
+            console.log(
+                `    <${el.tag}> "${el.teks}"  warna=${el.warna}  latar=${el.latar}  `
+                + `ukuran=${el.ukuran}  opacity=${el.opacity}  display=${el.display}  `
+                + `${el.lebar}x${el.tinggi}`,
+            );
+        }
     }
 
     cdp.close();

@@ -4,12 +4,12 @@ namespace Modules\Transaction\Livewire;
 
 use App\Enums\TransactionStatus;
 use App\Models\Transaction;
+use App\Support\WithPrimPagination;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Riwayat transaksi milik pengguna yang sedang masuk.
@@ -18,7 +18,7 @@ use Livewire\WithPagination;
 #[Title('Riwayat Transaksi')]
 class TransactionHistory extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     /**
      * Filter status transaksi.

@@ -3,12 +3,12 @@
 use App\Enums\TransactionStatus;
 use App\Models\Transaction;
 use App\Services\TransactionService;
+use App\Support\WithPrimPagination;
 use Flux\Flux;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Volt\Component;
-use Livewire\WithPagination;
 
 /**
  * Pusat pesanan pengguna.
@@ -17,7 +17,7 @@ use Livewire\WithPagination;
  * paket, tombol pembayaran, dan penanda ketersediaan kode login.
  */
 new #[Layout('layouts::account')] #[Title('Pesanan Saya')] class extends Component {
-    use WithPagination;
+    use WithPrimPagination;
 
     #[Url(as: 'status', history: true)]
     public string $status = '';

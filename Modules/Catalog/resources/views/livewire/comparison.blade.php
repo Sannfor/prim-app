@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="prim-container space-y-6 py-10">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="text-2xl font-medium text-ink-strong">Bandingkan Layanan</h1>

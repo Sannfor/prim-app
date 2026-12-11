@@ -158,8 +158,13 @@
                     @endforeach
                 </div>
 
-                <div class="mt-10 [&_a]:text-white [&_span]:text-white/80 [&_button]:text-white">
-                    {{ $services->links() }}
+                {{--
+                    Paginasi memakai tampilan PRIM. Parameter onDark dipakai karena
+                    bagian ini berada di atas latar ungu, sehingga keterangan rentang
+                    data perlu berwarna terang agar terbaca.
+                --}}
+                <div class="mt-10">
+                    {{ $services->links('vendor.pagination.prim', ['onDark' => true]) }}
                 </div>
             @endif
         </div>

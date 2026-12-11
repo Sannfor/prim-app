@@ -1,4 +1,4 @@
-<div class="space-y-8">
+<div class="prim-container space-y-8 py-10">
     {{-- Navigasi remah --}}
     <nav class="flex items-center gap-2 text-sm text-muted">
         <a href="{{ route('catalog.index') }}" class="hover:text-brand" wire:navigate>Katalog</a>

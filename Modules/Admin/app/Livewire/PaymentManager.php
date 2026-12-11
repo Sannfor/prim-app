@@ -4,13 +4,13 @@ namespace Modules\Admin\Livewire;
 
 use App\Enums\TransactionStatus;
 use App\Models\Transaction;
+use App\Support\WithPrimPagination;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Number;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Rekap pembayaran.
@@ -23,7 +23,7 @@ use Livewire\WithPagination;
 #[Title('Manajemen Pembayaran')]
 class PaymentManager extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     #[Url(as: 'kanal', history: true)]
     public string $channel = '';

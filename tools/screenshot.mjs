@@ -225,6 +225,18 @@ async function capture({ url, out, width, wait, cookie, host }) {
             mobile: false,
         });
 
+        /*
+         * Paksa skema warna terang.
+         *
+         * Tanpa ini Chrome headless mengikuti preferensi sistem dan Flux beralih
+         * ke mode gelap, padahal latar halaman PRIM tetap terang, sehingga
+         * komponen seperti lencana tampak pudar dan gambar tidak mewakili
+         * tampilan yang dilihat pengguna.
+         */
+        await cdp.send('Emulation.setEmulatedMedia', {
+            features: [{ name: 'prefers-color-scheme', value: 'light' }],
+        });
+
         await cdp.send('Page.navigate', { url });
 
         // Tunggu halaman selesai dimuat.

@@ -3,11 +3,11 @@
 namespace Modules\Admin\Livewire;
 
 use App\Models\Voucher;
+use App\Support\WithPrimPagination;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 /**
  * Pengelolaan voucher atau kode promo.
@@ -20,7 +20,7 @@ use Livewire\WithPagination;
 #[Title('Kelola Voucher')]
 class VoucherManager extends Component
 {
-    use WithPagination;
+    use WithPrimPagination;
 
     public string $search = '';
 
