@@ -66,7 +66,7 @@ new #[Layout('layouts::account')] #[Title('Kode Login')] class extends Component
         @forelse ($credentials as $credential)
             @php $isRevealed = in_array($credential->id, $revealed, true); @endphp
 
-            <article wire:key="cred-{{ $credential->id }}" class="rounded-xl bg-white p-5 shadow-brand-xs">
+            <article wire:key="cred-{{ $credential->id }}" class="rounded-xl bg-surface p-5 shadow-brand-xs">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <x-service-logo :service="$credential->transaction->plan->service" class="h-12 w-20 shrink-0" />
@@ -128,7 +128,7 @@ new #[Layout('layouts::account')] #[Title('Kode Login')] class extends Component
                 </p>
             </article>
         @empty
-            <div class="rounded-xl bg-white p-12 text-center shadow-brand-xs">
+            <div class="rounded-xl bg-surface p-12 text-center shadow-brand-xs">
                 <flux:icon.key class="mx-auto size-9 text-muted-2" />
                 <p class="mt-3 font-medium text-ink-strong">Belum ada kode login</p>
                 <p class="mt-1 text-sm text-muted">

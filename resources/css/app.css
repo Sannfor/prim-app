@@ -28,6 +28,26 @@
     --color-brand-soft: #eeedfe;
     --color-brand-deep: #43399b;
 
+    /*
+     | Brand sebagai isian (tombol, lencana aktif, avatar) dan warna teks di
+     | atasnya. Dipisahkan dari --color-brand karena pada mode gelap warna brand
+     | untuk teks perlu lebih terang, sedangkan isian justru perlu lebih gelap
+     | agar teks putih tetap terbaca.
+     */
+    --color-brand-fill: #534ab7;
+    --color-brand-fill-hover: #43399b;
+    --color-on-brand: #ffffff;
+
+    /*
+     | Latar hero ungu pada halaman publik. Dipisahkan dari brand karena pada
+     | mode gelap hero perlu tetap pekat, bukan ikut menjadi terang.
+     */
+    --color-hero: #6c63d5;
+
+    /* Isian tombol berbahaya: hapus akun, batalkan, kembalikan dana */
+    --color-danger-fill: #cc332c;
+    --color-danger-fill-hover: #b32b25;
+
     /* Netral */
     --color-ink: #333333;
     --color-ink-strong: #1c1e21;
@@ -37,6 +57,10 @@
     --color-line-soft: #e5e7eb;
     --color-line-input: #cfd9de;
     --color-canvas: #f8f9fa;
+
+    /* Permukaan: kartu dan panel. Diubah pada mode gelap. */
+    --color-surface: #ffffff;
+    --color-surface-soft: #f3f4f6;
 
     /* Status */
     --color-status-done-bg: #eaf3de;
@@ -66,6 +90,63 @@
         --color-accent: var(--color-brand-violet);
         --color-accent-content: var(--color-brand-violet);
         --color-accent-foreground: var(--color-white);
+
+        /*
+         | Mode gelap PRIM.
+         |
+         | Seluruh utilitas PRIM memakai token di bawah ini (bg-surface, text-ink,
+         | border-line-soft, dan seterusnya), sehingga cukup menimpa nilainya di
+         | sini dan seluruh halaman ikut berubah tanpa menulis varian gelap pada
+         | setiap kelas di view.
+         |
+         | Prinsip pemilihan warna:
+         |   - permukaan bertingkat: canvas paling gelap, lalu surface, lalu surface-soft
+         |   - teks memakai ink-strong/ink agar kontras di atas permukaan gelap
+         |   - brand untuk teks dibuat lebih terang, brand-fill untuk isian dibuat
+         |     lebih gelap agar teks putih di atasnya tetap terbaca
+         */
+        --color-brand: #a79dff;
+        --color-brand-light: #b9b1ff;
+        --color-brand-violet: #a78bfa;
+        --color-brand-surface: #3a3358;
+        --color-brand-soft: #262338;
+        --color-brand-deep: #8d82f0;
+        --color-brand-fill: #6155cf;
+        --color-brand-fill-hover: #7063dd;
+        --color-on-brand: #ffffff;
+        --color-hero: #241f3f;
+        --color-danger-fill: #cf3b34;
+        --color-danger-fill-hover: #b8302a;
+
+        --color-ink: #d8d8e3;
+        --color-ink-strong: #f4f4f9;
+        --color-muted: #9d9dae;
+        --color-muted-2: #7a7a8c;
+        --color-line: #45454f;
+        --color-line-soft: #2f2f3a;
+        --color-line-input: #3f3f4c;
+        --color-canvas: #111117;
+
+        --color-surface: #1b1b23;
+        --color-surface-soft: #23232d;
+
+        /* Status: latar redup, teks terang */
+        --color-status-done-bg: #1e2a16;
+        --color-status-done-fg: #a6d97f;
+        --color-status-process-bg: #14283a;
+        --color-status-process-fg: #8cc6f0;
+        --color-status-wait-bg: #33260f;
+        --color-status-wait-fg: #edb86e;
+        --color-status-cancel-bg: #341a1a;
+        --color-status-cancel-fg: #ef7f7a;
+        --color-status-new-bg: #262338;
+        --color-status-new-fg: #b3aaff;
+        --color-tag: #38bdf8;
+
+        /* Bayangan lebih pekat agar kartu tetap terpisah dari latar gelap */
+        --shadow-brand-xs: 0 1px 2px -1px #000000;
+        --shadow-brand-sm: 0 1px 3px 0 #000000;
+        --shadow-brand-lg: 0 25px 50px -12px #000000;
     }
 }
 
@@ -99,7 +180,7 @@
 @layer components {
     /* Latar ungu hero halaman publik */
     .prim-hero-bg {
-        background-color: var(--color-brand-light);
+        background-color: var(--color-hero);
     }
 
     /* Gradien latar halaman autentikasi: ungu tua -> putih */
@@ -107,30 +188,33 @@
         background: linear-gradient(197.5deg, #948bff 0%, #b9b3fb 34%, #eae7fd 68%, #fafaff 100%);
     }
 
-    /* Transisi awan di kaki hero */
+    /*
+     | Awan di kaki hero. Warnanya mengikuti permukaan halaman agar transisi ke
+     | bagian bawah hero tetap mulus pada mode terang maupun gelap.
+     */
     .prim-clouds {
         height: 190px;
-        background-color: var(--color-brand-light);
+        background-color: var(--color-hero);
         background-image:
-            radial-gradient(circle at 6% 100%, #ffffff 46px, transparent 47px),
-            radial-gradient(circle at 17% 100%, #ffffff 66px, transparent 67px),
-            radial-gradient(circle at 30% 100%, #ffffff 50px, transparent 51px),
-            radial-gradient(circle at 43% 100%, #ffffff 74px, transparent 75px),
-            radial-gradient(circle at 57% 100%, #ffffff 54px, transparent 55px),
-            radial-gradient(circle at 70% 100%, #ffffff 70px, transparent 71px),
-            radial-gradient(circle at 83% 100%, #ffffff 52px, transparent 53px),
-            radial-gradient(circle at 95% 100%, #ffffff 62px, transparent 63px),
-            radial-gradient(circle at 11% 100%, #dbeafe 34px, transparent 35px),
-            radial-gradient(circle at 37% 100%, #dbeafe 40px, transparent 41px),
-            radial-gradient(circle at 64% 100%, #dbeafe 36px, transparent 37px),
-            radial-gradient(circle at 89% 100%, #dbeafe 42px, transparent 43px);
+            radial-gradient(circle at 6% 100%, var(--color-surface) 46px, transparent 47px),
+            radial-gradient(circle at 17% 100%, var(--color-surface) 66px, transparent 67px),
+            radial-gradient(circle at 30% 100%, var(--color-surface) 50px, transparent 51px),
+            radial-gradient(circle at 43% 100%, var(--color-surface) 74px, transparent 75px),
+            radial-gradient(circle at 57% 100%, var(--color-surface) 54px, transparent 55px),
+            radial-gradient(circle at 70% 100%, var(--color-surface) 70px, transparent 71px),
+            radial-gradient(circle at 83% 100%, var(--color-surface) 52px, transparent 53px),
+            radial-gradient(circle at 95% 100%, var(--color-surface) 62px, transparent 63px),
+            radial-gradient(circle at 11% 100%, var(--color-brand-surface) 34px, transparent 35px),
+            radial-gradient(circle at 37% 100%, var(--color-brand-surface) 40px, transparent 41px),
+            radial-gradient(circle at 64% 100%, var(--color-brand-surface) 36px, transparent 37px),
+            radial-gradient(circle at 89% 100%, var(--color-brand-surface) 42px, transparent 43px);
         background-repeat: no-repeat;
     }
 
-    /* Kartu putih dasar */
+    /* Kartu dasar */
     .prim-card {
         border-radius: var(--radius-card);
-        background-color: #ffffff;
+        background-color: var(--color-surface);
         box-shadow: var(--shadow-brand-xs);
     }
 
@@ -140,7 +224,7 @@
         flex-direction: column;
         overflow: hidden;
         border-radius: var(--radius-card);
-        background-color: #ffffff;
+        background-color: var(--color-surface);
         box-shadow: var(--shadow-brand-xs);
     }
 
@@ -151,7 +235,26 @@
         justify-content: center;
         gap: 0.5rem;
         border-radius: 9999px;
-        background-color: var(--color-brand);
+        background-color: var(--color-brand-fill);
+        padding: 0.625rem 1.5rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--color-on-brand);
+        transition: background-color 0.15s ease;
+    }
+
+    .prim-btn:hover {
+        background-color: var(--color-brand-fill-hover);
+    }
+
+    /* Tombol tindakan berbahaya: hapus akun, batalkan, kembalikan dana */
+    .prim-btn-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background-color: var(--color-danger-fill);
         padding: 0.625rem 1.5rem;
         font-size: 0.9375rem;
         font-weight: 500;
@@ -159,8 +262,8 @@
         transition: background-color 0.15s ease;
     }
 
-    .prim-btn:hover {
-        background-color: var(--color-brand-deep);
+    .prim-btn-danger:hover {
+        background-color: var(--color-danger-fill-hover);
     }
 
     .prim-btn-block {
@@ -200,7 +303,7 @@
         width: 100%;
         border-radius: var(--radius-control);
         border: 1px solid var(--color-line-input);
-        background-color: #ffffff;
+        background-color: var(--color-surface);
         padding: 0.75rem 1rem;
         font-size: 0.9375rem;
         color: var(--color-ink-strong);
@@ -291,10 +394,10 @@
     /* Kartu langkah "Cara Berlangganan" */
     .prim-step-card {
         border-radius: 117px 117px 12px 12px;
-        background-color: var(--color-brand);
+        background-color: var(--color-brand-fill);
         padding: 1rem 1.25rem 1.25rem;
         text-align: center;
-        color: #ffffff;
+        color: var(--color-on-brand);
     }
 
     /* Baris tabel admin */
@@ -327,6 +430,40 @@
 
     .prim-sidebar-item-active {
         background-color: #7d75d6;
+    }
+
+    /*
+     | Penyesuaian khusus mode gelap untuk kelas yang warnanya tidak berasal dari
+     | token, misalnya gradien dan teks di atas warna aksen terang.
+     */
+    .dark .prim-auth-bg {
+        background: linear-gradient(197.5deg, #2a243f 0%, #241f38 34%, #1a1826 68%, #131319 100%);
+    }
+
+    /* Tag dan pita memakai warna aksen terang pada mode gelap, sehingga
+       teksnya perlu gelap agar tetap terbaca. */
+    .dark .prim-tag-period,
+    .dark .prim-ribbon {
+        color: #0d1117;
+    }
+
+    /* Sorotan fokus kolom masukan disesuaikan agar tetap terlihat di latar gelap */
+    .dark .prim-input:focus {
+        box-shadow: 0 0 0 3px rgb(167 157 255 / 0.3);
+    }
+
+    /*
+     | Bayangan pada mode gelap.
+     |
+     | Tailwind menuliskan warna bayangan langsung di dalam utilitasnya
+     | (0 25px 50px -12px var(--tw-shadow-color, #60a5fa)), sehingga menimpa token
+     | --shadow-* saja tidak cukup. Warna bayangan diatur lewat --tw-shadow-color
+     | agar kilau ungu/biru pada mode terang tidak menjadi halo terang di latar gelap.
+     */
+    .dark .shadow-brand-xs,
+    .dark .shadow-brand-sm,
+    .dark .shadow-brand-lg {
+        --tw-shadow-color: #000000;
     }
 }
 

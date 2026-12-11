@@ -44,7 +44,7 @@
     </section>
 
     {{-- Layanan milik penyedia --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
                 <h2 class="font-display text-base font-semibold text-ink-strong">Layanan Anda</h2>
@@ -55,7 +55,7 @@
         </div>
 
         @if ($services->isEmpty())
-            <div class="mt-5 rounded-xl border border-dashed border-line bg-white p-10 text-center">
+            <div class="mt-5 rounded-xl border border-dashed border-line bg-surface p-10 text-center">
                 <flux:icon.cube class="mx-auto size-8 text-muted-2" />
                 <p class="mt-3 font-medium">Belum ada layanan</p>
                 <p class="mt-1 text-sm text-muted">
@@ -107,7 +107,7 @@
     </section>
 
     {{-- Pesanan terbaru atas layanan penyedia --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Pesanan Terbaru atas Layanan Anda</h2>
         <p class="mt-1 text-xs text-muted">
             Pesanan ini hanya untuk dipantau. Verifikasi pembayaran tetap dilakukan administrator.

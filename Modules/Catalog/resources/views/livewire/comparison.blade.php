@@ -21,7 +21,7 @@
 
     @if ($services->isEmpty())
         {{-- Keadaan kosong --}}
-        <div class="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div class="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <flux:icon.arrows-right-left class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada layanan yang dipilih</p>
             <p class="mx-auto mt-1 max-w-md text-sm text-muted">
@@ -34,10 +34,10 @@
         </div>
     @else
         {{-- Tabel perbandingan --}}
-        <div class="overflow-x-auto rounded-xl bg-white shadow-brand-xs">
+        <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
             <table class="w-full min-w-[40rem] border-collapse text-sm">
                 <thead>
-                    <tr class="border-b border-zinc-200 dark:border-zinc-700">
+                    <tr class="border-b border-line-soft dark:border-line">
                         <th class="w-48 p-4 text-left align-bottom font-medium text-muted">Perbandingan</th>
 
                         @foreach ($services as $service)
@@ -76,7 +76,7 @@
                                     wire:key="cell-{{ $index }}-{{ $columnIndex }}"
                                     @class([
                                         'p-4',
-                                        'bg-green-50 font-semibold text-green-800 dark:bg-green-950 dark:text-green-300' => $row['highlight'] === $columnIndex,
+                                        'bg-status-done-bg font-semibold text-status-done-fg' => $row['highlight'] === $columnIndex,
                                     ])
                                 >
                                     {{ $value }}
@@ -127,7 +127,7 @@
                 @foreach ($available as $service)
                     <div
                         wire:key="available-{{ $service->id }}"
-                        class="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white p-3 "
+                        class="flex items-center justify-between gap-3 rounded-lg border border-line-soft bg-surface p-3 "
                     >
                         <div class="min-w-0">
                             <p class="truncate font-medium">{{ $service->name }}</p>

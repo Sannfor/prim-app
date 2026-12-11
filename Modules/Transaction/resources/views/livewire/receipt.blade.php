@@ -23,7 +23,7 @@
     </div>
 
     {{-- Area struk --}}
-    <article class="mx-auto w-full max-w-[640px] rounded-xl bg-white p-8 shadow-brand-xs print:max-w-none print:rounded-none print:p-0 print:shadow-none">
+    <article class="mx-auto w-full max-w-[640px] rounded-xl bg-surface p-8 shadow-brand-xs print:max-w-none print:rounded-none print:p-0 print:shadow-none">
         {{-- Kepala --}}
         <header class="flex items-start justify-between gap-6 border-b border-line-soft pb-5">
             <div>

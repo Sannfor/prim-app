@@ -16,12 +16,12 @@
 
     {{-- Ringkasan --}}
     <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Langganan Aktif</p>
             <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $activeCount }}</p>
         </div>
 
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Akan Berakhir</p>
             <p @class([
                 'mt-1.5 font-display text-2xl font-bold',
@@ -31,7 +31,7 @@
             <p class="mt-1 text-xs text-muted">Dalam 7 hari ke depan</p>
         </div>
 
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Total Langganan</p>
             <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $subscriptions->count() }}</p>
         </div>
@@ -46,8 +46,8 @@
                 wire:click="$set('filter', '{{ $key }}')"
                 @class([
                     'rounded-full px-3.5 py-1.5 text-sm transition',
-                    'bg-brand text-white' => $filter === $key,
-                    'bg-white text-ink hover:bg-brand-soft' => $filter !== $key,
+                    'bg-brand-fill text-white' => $filter === $key,
+                    'bg-surface text-ink hover:bg-brand-soft' => $filter !== $key,
                 ])
             >
                 {{ $label }}
@@ -56,7 +56,7 @@
     </div>
 
     @if ($subscriptions->isEmpty())
-        <div class="mt-5 rounded-xl bg-white p-12 text-center shadow-brand-xs">
+        <div class="mt-5 rounded-xl bg-surface p-12 text-center shadow-brand-xs">
             <flux:icon.arrow-path-rounded-square class="mx-auto size-9 text-muted-2" />
             <p class="mt-3 font-medium text-ink-strong">Tidak ada langganan pada kategori ini</p>
             <p class="mt-1 text-sm text-muted">Mulai berlangganan layanan premium dari katalog PRIM.</p>
@@ -78,7 +78,7 @@
                     $terpakai = min(100, max(1, (int) round(($selesai / $totalHari) * 100)));
                 @endphp
 
-                <article wire:key="sub-{{ $subscription->id }}" class="rounded-xl bg-white p-5 shadow-brand-xs">
+                <article wire:key="sub-{{ $subscription->id }}" class="rounded-xl bg-surface p-5 shadow-brand-xs">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div class="flex items-center gap-4">
                             <x-service-logo :service="$service" class="h-12 w-20 shrink-0" />
@@ -121,7 +121,7 @@
                                     @class([
                                         'h-full rounded-full transition-all',
                                         'bg-status-cancel-fg' => $days <= 7,
-                                        'bg-brand' => $days > 7,
+                                        'bg-brand-fill' => $days > 7,
                                     ])
                                     style="width: {{ $terpakai }}%"
                                 ></div>

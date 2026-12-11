@@ -9,7 +9,7 @@
             href="{{ route('admin.settings.profile') }}"
             @class([
                 'rounded-full px-4 py-1.5 text-sm transition',
-                'bg-brand text-white' => request()->routeIs('admin.settings.profile'),
+                'bg-brand-fill text-white' => request()->routeIs('admin.settings.profile'),
                 'bg-canvas text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.profile'),
             ])
             wire:navigate
@@ -19,7 +19,7 @@
             href="{{ route('admin.settings.notifications') }}"
             @class([
                 'rounded-full px-4 py-1.5 text-sm transition',
-                'bg-brand text-white' => request()->routeIs('admin.settings.notifications'),
+                'bg-brand-fill text-white' => request()->routeIs('admin.settings.notifications'),
                 'bg-canvas text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.notifications'),
             ])
             wire:navigate
@@ -28,7 +28,7 @@
 
     <form wire:submit="save" class="space-y-5">
         @foreach (['email' => 'Notifikasi Email', 'sistem' => 'Notifikasi Sistem'] as $groupKey => $groupLabel)
-            <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+            <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
                 <h2 class="font-display text-base font-semibold text-ink-strong">{{ $groupLabel }}</h2>
 
                 <div class="mt-2 divide-y divide-line-soft">
@@ -48,8 +48,8 @@
                                     wire:model="preferences.{{ $key }}"
                                     class="peer sr-only"
                                 >
-                                <span class="h-6 w-11 rounded-full bg-line-soft transition peer-checked:bg-brand"></span>
-                                <span class="absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5"></span>
+                                <span class="h-6 w-11 rounded-full bg-line-soft transition peer-checked:bg-brand-fill"></span>
+                                <span class="absolute top-0.5 left-0.5 size-5 rounded-full bg-surface shadow transition peer-checked:translate-x-5"></span>
                             </span>
                         </label>
                     @endforeach

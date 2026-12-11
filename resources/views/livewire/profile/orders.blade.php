@@ -153,8 +153,8 @@ new #[Layout('layouts::account')] #[Title('Pesanan Saya')] class extends Compone
                 wire:click="$set('status', '{{ $tab['key'] }}')"
                 @class([
                     'rounded-full px-3.5 py-1.5 text-sm transition',
-                    'bg-brand text-white' => $status === $tab['key'],
-                    'bg-white text-ink hover:bg-brand-soft' => $status !== $tab['key'],
+                    'bg-brand-fill text-white' => $status === $tab['key'],
+                    'bg-surface text-ink hover:bg-brand-soft' => $status !== $tab['key'],
                 ])
             >
                 {{ $tab['label'] }} ({{ $counts[$tab['key']] ?? $counts[$tab['key'] === '' ? 'semua' : $tab['key']] ?? 0 }})
@@ -167,7 +167,7 @@ new #[Layout('layouts::account')] #[Title('Pesanan Saya')] class extends Compone
         @forelse ($transactions as $transaction)
             @php $credential = $transaction->serviceCredentials->first(); @endphp
 
-            <article wire:key="order-{{ $transaction->id }}" class="rounded-xl bg-white p-5 shadow-brand-xs">
+            <article wire:key="order-{{ $transaction->id }}" class="rounded-xl bg-surface p-5 shadow-brand-xs">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div class="flex items-center gap-4">
                         <x-service-logo :service="$transaction->plan->service" class="h-12 w-20 shrink-0" />
@@ -297,7 +297,7 @@ new #[Layout('layouts::account')] #[Title('Pesanan Saya')] class extends Compone
                 </div>
             </article>
         @empty
-            <div class="rounded-xl bg-white p-12 text-center shadow-brand-xs">
+            <div class="rounded-xl bg-surface p-12 text-center shadow-brand-xs">
                 <flux:icon.receipt-percent class="mx-auto size-9 text-muted-2" />
                 <p class="mt-3 font-medium text-ink-strong">Belum ada pesanan</p>
                 <p class="mt-1 text-sm text-muted">

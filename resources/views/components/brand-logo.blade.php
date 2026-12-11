@@ -27,17 +27,27 @@
     };
 
     $mark = match ($variant) {
-        'light' => 'bg-white/90 text-brand',
-        default => 'bg-brand text-white',
+        'light' => 'bg-surface/90 text-brand',
+        default => 'bg-brand-fill text-white',
     };
 @endphp
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center gap-2']) }}>
     @if ($logoUrl)
+        {{--
+            Logo PRIM diekspor dari Figma sebagai wordmark gelap. Pada mode gelap
+            wordmark itu tidak terbaca di atas latar gelap, sehingga diberi alas
+            putih tipis. Varian light (dipakai di atas latar ungu) tetap tanpa alas
+            karena sudah kontras.
+        --}}
         <img
             src="{{ $logoUrl }}"
             alt="{{ config('app.name') }}"
-            class="{{ $height }} w-auto"
+            @class([
+                $height,
+                'w-auto',
+                'dark:rounded-lg dark:bg-white/95 dark:px-2 dark:py-1' => $variant !== 'light',
+            ])
         >
     @else
         <span class="inline-flex items-center gap-2">

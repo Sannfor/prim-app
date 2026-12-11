@@ -18,7 +18,7 @@
 <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
     {{-- Navigasi tab --}}
     <nav class="lg:sticky lg:top-[88px] lg:h-fit">
-        <div class="rounded-xl bg-white p-2 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-2 shadow-brand-xs">
             @foreach ($tabs as $tab)
                 <a
                     href="{{ route($tab['route']) }}"

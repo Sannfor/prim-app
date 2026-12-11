@@ -58,8 +58,8 @@
                             wire:click="pilihMetode('{{ $kode }}')"
                             @class([
                                 'flex items-center gap-2.5 rounded-lg border p-3 text-left text-sm transition',
-                                'border-brand bg-white font-medium text-brand' => $paymentMethod === $kode,
-                                'border-line-soft bg-white/70 text-ink hover:border-brand/50' => $paymentMethod !== $kode,
+                                'border-brand bg-surface font-medium text-brand' => $paymentMethod === $kode,
+                                'border-line-soft bg-surface/70 text-ink hover:border-brand/50' => $paymentMethod !== $kode,
                             ])
                         >
                             <span @class([
@@ -68,7 +68,7 @@
                                 'border-line' => $paymentMethod !== $kode,
                             ])>
                                 @if ($paymentMethod === $kode)
-                                    <span class="size-2 rounded-full bg-brand"></span>
+                                    <span class="size-2 rounded-full bg-brand-fill"></span>
                                 @endif
                             </span>
 
@@ -80,7 +80,7 @@
 
             @if ($transaction->payment_url)
                 {{-- Tautan pembayaran dari penyedia sudah tersedia --}}
-                <div class="mt-5 rounded-xl bg-white p-4 shadow-brand-xs">
+                <div class="mt-5 rounded-xl bg-surface p-4 shadow-brand-xs">
                     <p class="text-xs tracking-wide text-muted uppercase">Lanjutkan di {{ $gatewayName }}</p>
                     <p class="mt-1 text-sm text-muted">
                         Halaman pembayaran sudah disiapkan. Selesaikan pembayaran di sana,
@@ -94,7 +94,7 @@
                 </div>
             @elseif ($usesOnlineGateway)
                 {{-- Gateway daring aktif, tetapi tautan belum dibuat --}}
-                <div class="mt-5 rounded-xl bg-white p-4 shadow-brand-xs">
+                <div class="mt-5 rounded-xl bg-surface p-4 shadow-brand-xs">
                     <p class="text-xs tracking-wide text-muted uppercase">Pembayaran Daring</p>
                     <p class="mt-1 text-sm text-muted">
                         Tekan tombol di bawah untuk membuat sesi pembayaran pada {{ $gatewayName }}.
@@ -109,7 +109,7 @@
                 </div>
             @else
                 {{-- Mode simulasi --}}
-                <div class="mt-5 rounded-xl border border-dashed border-brand/40 bg-white p-4">
+                <div class="mt-5 rounded-xl border border-dashed border-brand/40 bg-surface p-4">
                     <p class="text-xs tracking-wide text-muted uppercase">Mode Simulasi</p>
                     <p class="mt-1 text-sm text-muted">
                         {{ $gatewayName }} belum terhubung ke penyedia pembayaran nyata. Gunakan tombol
@@ -137,7 +137,7 @@
             @endif
         </section>
     @elseif ($hasExpired)
-        <section class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-status-cancel-fg">Batas Pembayaran Sudah Lewat</h2>
             <p class="mt-1 text-sm text-muted">
                 Pesanan ini melewati batas waktu pembayaran
@@ -167,7 +167,7 @@
             </p>
 
             @if ($transaction->isRefunded())
-                <div class="mt-4 rounded-lg bg-white p-4">
+                <div class="mt-4 rounded-lg bg-surface p-4">
                     <p class="flex items-center gap-2 text-sm font-medium text-status-cancel-fg">
                         <flux:icon.banknotes class="size-4" />
                         Dana sudah dikembalikan {{ $transaction->formattedRefund() }}
@@ -192,7 +192,7 @@
             </div>
         </section>
     @else
-        <section class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Pesanan Tidak Dapat Dilanjutkan</h2>
             <p class="mt-1 text-sm text-muted">
                 {{ $transaction->notes ?? 'Pesanan ini tidak lagi dapat dibayar.' }}
@@ -204,7 +204,7 @@
     @endif
 
     {{-- Rincian --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Rincian Pesanan</h2>
 
         <dl class="mt-4 space-y-3 text-sm">

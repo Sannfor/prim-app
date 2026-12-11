@@ -2,7 +2,7 @@
     <nav class="flex items-center gap-2 text-sm text-muted">
         <a href="{{ route('admin.services.index') }}" class="hover:text-brand" wire:navigate>Kelola Layanan</a>
         <span>/</span>
-        <span class="font-medium text-zinc-800 dark:text-zinc-200">Paket {{ $service->name }}</span>
+        <span class="font-medium text-ink-strong dark:text-ink-strong">Paket {{ $service->name }}</span>
     </nav>
 
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -17,7 +17,7 @@
     </div>
 
     @if ($plans->isEmpty())
-        <div class="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div class="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <flux:icon.list-bullet class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada paket</p>
             <p class="mt-1 text-sm text-muted">Layanan harus memiliki minimal satu paket agar dapat dibeli.</p>
@@ -62,7 +62,7 @@
                     </dl>
 
                     @if (! empty($plan->features))
-                        <ul class="mt-3 flex-1 space-y-1 border-t border-zinc-100 pt-3 text-xs text-zinc-600 dark:border-zinc-700 dark:text-muted-2">
+                        <ul class="mt-3 flex-1 space-y-1 border-t border-line-soft pt-3 text-xs text-muted dark:border-line dark:text-muted-2">
                             @foreach (array_slice($plan->features, 0, 4) as $feature)
                                 <li>• {{ $feature }}</li>
                             @endforeach

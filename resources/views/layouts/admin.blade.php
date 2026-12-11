@@ -54,7 +54,7 @@
         <div class="flex min-h-screen">
             {{-- Sidebar ungu --}}
             <aside
-                class="fixed inset-y-0 left-0 z-40 flex w-[280px] flex-col bg-brand text-white transition-transform lg:static lg:translate-x-0"
+                class="fixed inset-y-0 left-0 z-40 flex w-[280px] flex-col bg-brand-fill text-white transition-transform lg:static lg:translate-x-0"
                 :class="menuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
             >
                 <div class="flex h-[84px] items-center px-5">
@@ -64,7 +64,7 @@
                     --}}
                     <a
                         href="{{ route($berandaPanel) }}"
-                        class="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-brand-xs transition hover:bg-white/90"
+                        class="inline-flex items-center rounded-xl bg-surface px-4 py-2.5 shadow-brand-xs transition hover:bg-surface/90"
                         wire:navigate
                     >
                         <x-brand-logo size="lg" />
@@ -132,7 +132,7 @@
             {{-- Area konten --}}
             <div class="flex min-w-0 flex-1 flex-col">
                 {{-- Header konten --}}
-                <header class="border-b border-line-soft bg-white">
+                <header class="border-b border-line-soft bg-surface">
                     <div class="flex flex-wrap items-center gap-4 px-6 py-4 lg:px-10">
                         <button
                             type="button"
@@ -158,7 +158,7 @@
                             @endunless
 
                             <div class="flex items-center gap-3">
-                                <span class="flex size-9 items-center justify-center rounded-lg bg-brand text-xs font-medium text-white">
+                                <span class="flex size-9 items-center justify-center rounded-lg bg-brand-fill text-xs font-medium text-white">
                                     {{ $user?->initials() }}
                                 </span>
                                 <div class="leading-tight">

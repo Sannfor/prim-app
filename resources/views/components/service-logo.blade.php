@@ -23,10 +23,15 @@
 
 <div {{ $attributes->merge(['class' => 'flex items-center justify-center ' . $class]) }}>
     @if ($logoUrl)
+        {{--
+            Logo merek diekspor dari Figma sebagai gambar berwarna gelap untuk
+            latar terang. Pada mode gelap gambar itu tidak terbaca, sehingga
+            diberi alas putih tipis agar tetap jelas tanpa merusak warna aslinya.
+        --}}
         <img
             src="{{ $logoUrl }}"
             alt="{{ $label }}"
-            class="max-h-full w-auto max-w-[85%] object-contain"
+            class="max-h-full w-auto max-w-[85%] object-contain dark:rounded-lg dark:bg-white/95 dark:px-2.5 dark:py-1"
             loading="lazy"
         >
     @else

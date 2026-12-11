@@ -19,7 +19,7 @@
 @endphp
 
 <div {{ $attributes->merge([
-    'class' => 'flex h-[62px] w-full items-center justify-center rounded-lg bg-white px-4 shadow-brand-xs',
+    'class' => 'flex h-[62px] w-full items-center justify-center rounded-lg bg-surface px-4 shadow-brand-xs',
 ]) }}>
     @if ($hasImage)
         <img

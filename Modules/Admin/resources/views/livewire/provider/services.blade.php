@@ -17,13 +17,13 @@
     </p>
 
     @if ($services->isEmpty())
-        <div class="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div class="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <flux:icon.cube class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada layanan</p>
             <p class="mt-1 text-sm text-muted">Tambahkan layanan untuk mulai mengisi katalog.</p>
         </div>
     @else
-        <div class="overflow-x-auto rounded-xl bg-white shadow-brand-xs">
+        <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
             <table class="w-full text-sm">
                 <thead class="border-b border-line-soft bg-canvas text-left">
                     <tr>
@@ -90,7 +90,7 @@
         <div>
             <flux:input wire:model="logo" type="file" accept="image/*" label="Logo (opsional)" />
             <p class="mt-1 text-xs text-muted">Format gambar, maksimal 2 MB.</p>
-            @error('logo') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+            @error('logo') <p class="mt-1 text-sm text-status-cancel-fg">{{ $message }}</p> @enderror
         </div>
     </x-admin::form-modal>
 

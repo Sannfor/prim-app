@@ -18,8 +18,8 @@
             href="{{ route('admin.settings.profile') }}"
             @class([
                 'rounded-full px-4 py-1.5 text-sm transition',
-                'bg-brand text-white' => request()->routeIs('admin.settings.profile'),
-                'bg-white text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.profile'),
+                'bg-brand-fill text-white' => request()->routeIs('admin.settings.profile'),
+                'bg-surface text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.profile'),
             ])
             wire:navigate
         >
@@ -33,8 +33,8 @@
             href="{{ route('admin.settings.notifications') }}"
             @class([
                 'rounded-full px-4 py-1.5 text-sm transition',
-                'bg-brand text-white' => request()->routeIs('admin.settings.notifications'),
-                'bg-white text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.notifications'),
+                'bg-brand-fill text-white' => request()->routeIs('admin.settings.notifications'),
+                'bg-surface text-ink hover:bg-brand-soft' => ! request()->routeIs('admin.settings.notifications'),
             ])
             wire:navigate
         >
@@ -48,7 +48,7 @@
     <div class="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
         {{-- Kartu identitas --}}
         <aside class="space-y-4">
-            <div class="rounded-xl bg-white p-6 shadow-brand-xs">
+            <div class="rounded-xl bg-surface p-6 shadow-brand-xs">
                 <div class="flex flex-col items-center text-center">
                     <span class="flex size-24 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-violet font-display text-3xl font-bold text-white">
                         {{ $user->initials() }}
@@ -89,7 +89,7 @@
         </aside>
 
         {{-- Form informasi pribadi --}}
-        <form wire:submit="save" class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <form wire:submit="save" class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <h2 class="font-display text-base font-semibold text-ink-strong">Informasi Pribadi</h2>

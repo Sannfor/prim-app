@@ -49,7 +49,7 @@
                     <div wire:loading class="text-xs text-white/80">Memuat hasil…</div>
 
                     @if (count($compareSelection) > 0)
-                        <a href="{{ route('catalog.compare') }}" class="prim-btn h-9 bg-white px-5 text-sm !text-brand hover:bg-white/90" wire:navigate>
+                        <a href="{{ route('catalog.compare') }}" class="prim-btn h-9 bg-surface px-5 text-sm !text-brand hover:bg-surface/90" wire:navigate>
                             Bandingkan ({{ count($compareSelection) }})
                         </a>
                     @endif
@@ -64,7 +64,7 @@
 
             {{-- Grid kartu layanan --}}
             @if ($services->isEmpty())
-                <div class="mt-8 rounded-xl bg-white p-12 text-center">
+                <div class="mt-8 rounded-xl bg-surface p-12 text-center">
                     <flux:icon.magnifying-glass class="mx-auto size-8 text-muted-2" />
                     <p class="mt-3 font-medium text-ink-strong">Tidak ada layanan yang cocok</p>
                     <p class="mt-1 text-sm text-muted">Coba ubah kata kunci atau bersihkan filter yang aktif.</p>
@@ -93,7 +93,7 @@
                             @if ($discountedPlan)
                                 <span class="prim-ribbon bg-tag">{{ $discountedPlan->discountLabel() }}</span>
                             @elseif ($preorderPlan)
-                                <span class="prim-ribbon bg-brand">{{ 'Preorder' }}</span>
+                                <span class="prim-ribbon bg-brand-fill">{{ 'Preorder' }}</span>
                             @endif
 
                             <div class="p-4 pb-3">
@@ -133,7 +133,7 @@
                                     <button
                                         type="button"
                                         wire:click="toggleCompare({{ $service->id }})"
-                                        class="flex size-7 items-center justify-center rounded-full border transition {{ $isCompared ? 'border-brand bg-brand text-white' : 'border-line-soft text-muted hover:border-brand hover:text-brand' }}"
+                                        class="flex size-7 items-center justify-center rounded-full border transition {{ $isCompared ? 'border-brand bg-brand-fill text-white' : 'border-line-soft text-muted hover:border-brand hover:text-brand' }}"
                                         title="{{ $isCompared ? 'Lepas dari perbandingan' : 'Tambah ke perbandingan' }}"
                                     >
                                         <flux:icon :name="$isCompared ? 'check' : 'plus'" class="size-4" />

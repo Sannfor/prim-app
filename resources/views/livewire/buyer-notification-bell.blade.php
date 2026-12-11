@@ -59,7 +59,7 @@
                                 ])>{{ $item->title }}</span>
 
                                 @if ($item->isUnread())
-                                    <span class="size-2 shrink-0 rounded-full bg-brand"></span>
+                                    <span class="size-2 shrink-0 rounded-full bg-brand-fill"></span>
                                 @endif
                             </span>
 

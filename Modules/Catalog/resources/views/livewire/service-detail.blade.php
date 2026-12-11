@@ -5,14 +5,14 @@
         <span>/</span>
         <span>{{ $service->category->name }}</span>
         <span>/</span>
-        <span class="font-medium text-zinc-800 dark:text-zinc-200">{{ $service->name }}</span>
+        <span class="font-medium text-ink-strong dark:text-ink-strong">{{ $service->name }}</span>
     </nav>
 
     {{-- Kepala layanan --}}
-    <header class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 ">
+    <header class="rounded-2xl border border-line-soft bg-surface p-6 sm:p-8 ">
         <div class="flex flex-wrap items-start justify-between gap-6">
             <div class="flex items-start gap-4">
-                <span class="flex size-16 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-xl font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                <span class="flex size-16 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-xl font-bold text-brand dark:bg-brand-soft dark:text-brand">
                     {{ Str::of($service->name)->substr(0, 2)->upper() }}
                 </span>
 
@@ -21,7 +21,7 @@
                     <p class="mt-1 text-sm text-muted">
                         oleh {{ $service->provider->name }}
                         @if ($service->provider->website)
-                            · <a href="{{ $service->provider->website }}" target="_blank" class="text-indigo-600 hover:underline">Kunjungi situs penyedia</a>
+                            · <a href="{{ $service->provider->website }}" target="_blank" class="text-brand hover:underline">Kunjungi situs penyedia</a>
                         @endif
                     </p>
 
@@ -58,7 +58,7 @@
         </p>
 
         @if ($plans->isEmpty())
-            <div class="mt-4 rounded-xl border border-dashed border-line bg-white p-10 text-center dark:border-zinc-600 dark:bg-zinc-800">
+            <div class="mt-4 rounded-xl border border-dashed border-line bg-surface p-10 text-center">
                 <p class="font-medium">Belum ada paket aktif</p>
                 <p class="mt-1 text-sm text-muted">Penyedia layanan belum menawarkan paket untuk layanan ini.</p>
             </div>
@@ -98,10 +98,10 @@
                         </dl>
 
                         @if (! empty($plan->features))
-                            <ul class="mt-4 space-y-1.5 border-t border-zinc-100 pt-4 text-sm dark:border-zinc-700">
+                            <ul class="mt-4 space-y-1.5 border-t border-line-soft pt-4 text-sm dark:border-line">
                                 @foreach ($plan->features as $feature)
                                     <li class="flex items-start gap-2">
-                                        <flux:icon.check class="mt-0.5 size-4 shrink-0 text-green-600" />
+                                        <flux:icon.check class="mt-0.5 size-4 shrink-0 text-status-done-fg" />
                                         <span class="text-muted">{{ $feature }}</span>
                                     </li>
                                 @endforeach
@@ -125,7 +125,7 @@
 
     {{-- Formulir ulasan: hanya untuk pembeli layanan ini yang belum mengulas --}}
     @if ($bolehMengulas)
-        <section class="rounded-2xl border border-zinc-200 bg-white p-6">
+        <section class="rounded-2xl border border-line-soft bg-surface p-6">
             <h2 class="text-lg font-semibold tracking-tight">Tulis Ulasan</h2>
             <p class="mt-1 text-sm text-muted">
                 Anda sudah berlangganan layanan ini, jadi Anda dapat memberi nilai dan ulasan.
@@ -169,12 +169,12 @@
 
     {{-- Ulasan pengguna --}}
     @if ($service->reviews->isNotEmpty())
-        <section class="rounded-2xl border border-zinc-200 bg-white p-6 ">
+        <section class="rounded-2xl border border-line-soft bg-surface p-6 ">
             <h2 class="text-lg font-semibold tracking-tight">Ulasan pengguna</h2>
 
             <div class="mt-4 space-y-4">
                 @foreach ($service->reviews as $review)
-                    <article wire:key="review-{{ $review->id }}" class="border-b border-zinc-100 pb-4 last:border-0 last:pb-0 dark:border-zinc-700">
+                    <article wire:key="review-{{ $review->id }}" class="border-b border-line-soft pb-4 last:border-0 last:pb-0 dark:border-line">
                         <div class="flex items-center gap-2">
                             <span class="font-medium">{{ $review->user->name }}</span>
                             <span class="text-amber-500">{{ str_repeat('★', $review->rating) }}</span>

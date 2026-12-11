@@ -16,7 +16,7 @@
     </div>
 
     {{-- Insight bulan ini --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Insight Bulan Ini</h2>
 
         <div class="mt-5 grid gap-5 sm:grid-cols-3">
@@ -38,7 +38,7 @@
 
     {{-- Diagram lingkaran status pesanan --}}
     <div class="grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Diagram Lingkaran Status</h2>
             <p class="mt-1 text-xs text-muted">Proporsi pesanan menurut status saat ini.</p>
 
@@ -65,7 +65,7 @@
                         role="img"
                         aria-label="Komposisi status pesanan"
                     ></div>
-                    <div class="absolute inset-[26%] flex flex-col items-center justify-center rounded-full bg-white">
+                    <div class="absolute inset-[26%] flex flex-col items-center justify-center rounded-full bg-surface">
                         <span class="font-display text-xl font-bold text-ink-strong">{{ array_sum(array_column($composition, 'count')) }}</span>
                         <span class="text-[11px] text-muted">pesanan</span>
                     </div>
@@ -88,7 +88,7 @@
         </section>
 
         {{-- Statistik bulan berjalan --}}
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Statistik Bulan Ini</h2>
             <p class="mt-1 text-xs text-muted">Angka dihitung dari pesanan pada bulan berjalan.</p>
 
@@ -97,7 +97,7 @@
                     <div class="rounded-xl bg-canvas p-4">
                         <div class="flex items-start justify-between gap-3">
                             <p class="text-xs text-muted">{{ $stat['label'] }}</p>
-                            <span class="flex size-8 items-center justify-center rounded-lg bg-white">
+                            <span class="flex size-8 items-center justify-center rounded-lg bg-surface">
                                 <flux:icon :name="$stat['icon']" class="size-4 text-brand" />
                             </span>
                         </div>
@@ -110,7 +110,7 @@
     </div>
 
     {{-- Diagram pendapatan bulanan --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Pendapatan Bulanan</h2>
         <p class="mt-1 text-xs text-muted">Enam bulan terakhir, dalam rupiah.</p>
 
@@ -123,7 +123,7 @@
                         Rp{{ Number::format($month['value'], locale: 'id') }}
                     </span>
                     <div
-                        class="w-full max-w-[54px] rounded-t-md bg-brand transition group-hover:bg-brand-deep"
+                        class="w-full max-w-[54px] rounded-t-md bg-brand-fill transition group-hover:bg-brand-deep"
                         style="height: {{ max(2, round(($month['value'] / $monthlyPeak) * 100)) }}%"
                         title="{{ $month['label'] }}: Rp{{ Number::format($month['value'], locale: 'id') }}"
                     ></div>
@@ -135,7 +135,7 @@
 
     <div class="grid gap-5 lg:grid-cols-2">
         {{-- Rincian status dalam bentuk bilah --}}
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Rincian Status Pesanan</h2>
             <p class="mt-1 text-xs text-muted">Jumlah dan persentase tiap status pesanan.</p>
 
@@ -158,7 +158,7 @@
                         </div>
                         <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-canvas">
                             <div
-                                class="h-full rounded-full {{ $tones[$row['tone']] ?? 'bg-brand' }}"
+                                class="h-full rounded-full {{ $tones[$row['tone']] ?? 'bg-brand-fill' }}"
                                 style="width: {{ max(1, $row['percentage']) }}%"
                             ></div>
                         </div>
@@ -168,7 +168,7 @@
         </section>
 
         {{-- Produk terlaris --}}
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Produk Terlaris</h2>
 
             <div class="mt-5 space-y-4">
@@ -180,7 +180,7 @@
                         </div>
                         <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-canvas">
                             <div
-                                class="h-full rounded-full bg-brand"
+                                class="h-full rounded-full bg-brand-fill"
                                 style="width: {{ max(2, round(($service->total_transactions / $topServicePeak) * 100)) }}%"
                             ></div>
                         </div>
@@ -193,7 +193,7 @@
     </div>
 
     {{-- Pesanan terbaru --}}
-    <section class="rounded-xl bg-white shadow-brand-xs">
+    <section class="rounded-xl bg-surface shadow-brand-xs">
         <div class="flex items-center justify-between px-6 py-4">
             <h2 class="font-display text-base font-semibold text-ink-strong">Pesanan Terbaru</h2>
             <a href="{{ route('admin.transactions.index') }}" class="text-sm text-brand hover:underline" wire:navigate>

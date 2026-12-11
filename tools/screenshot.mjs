@@ -46,7 +46,7 @@ function parseArgs(argv) {
         pairs.push([key, rest.join('=')]);
     }
 
-    const options = { url: [], out: [], width: 1440, profile: null, login: false, wait: 1200, as: null, password: 'password' };
+    const options = { url: [], out: [], width: 1440, profile: null, login: false, wait: 1200, as: null, password: 'password', scheme: 'light' };
 
     for (const [key, value] of pairs) {
         if (key === 'url') options.url.push(value);
@@ -57,6 +57,7 @@ function parseArgs(argv) {
         else if (key === 'as') options.as = value;
         else if (key === 'password') options.password = value;
         else if (key === 'token') options.token = value;
+        else if (key === 'scheme') options.scheme = value === 'dark' ? 'dark' : 'light';
         else if (key === 'login') options.login = true;
     }
 
@@ -192,7 +193,8 @@ async function closeTab(id) {
     }
 }
 
-async function capture({ url, out, width, wait, cookie, host }) {
+async function capture({ url, out, width, wait, cookie, host, scheme = 'light' }) {
+    const skema = scheme;
     const tab = await openTab('about:blank');
     const cdp = await Cdp.attach(tab.webSocketDebuggerUrl);
 
@@ -226,16 +228,21 @@ async function capture({ url, out, width, wait, cookie, host }) {
         });
 
         /*
-         * Paksa skema warna terang.
+         * Skema warna mengikuti --scheme (bawaan terang).
          *
-         * Tanpa ini Chrome headless mengikuti preferensi sistem dan Flux beralih
-         * ke mode gelap, padahal latar halaman PRIM tetap terang, sehingga
-         * komponen seperti lencana tampak pudar dan gambar tidak mewakili
-         * tampilan yang dilihat pengguna.
+         * Flux menyalakan mode gelap dengan menambahkan kelas `dark` pada elemen
+         * html, bukan hanya lewat prefers-color-scheme, sehingga kelas itu perlu
+         * ditambahkan langsung untuk memotret tampilan gelap.
          */
         await cdp.send('Emulation.setEmulatedMedia', {
-            features: [{ name: 'prefers-color-scheme', value: 'light' }],
+            features: [{ name: 'prefers-color-scheme', value: skema }],
         });
+
+        if (skema === 'dark') {
+            await cdp.send('Runtime.evaluate', {
+                expression: "document.documentElement.classList.add('dark');",
+            });
+        }
 
         await cdp.send('Page.navigate', { url });
 
@@ -359,7 +366,7 @@ async function main() {
         }
 
         try {
-            await capture({ url, out, width: options.width, wait: options.wait, cookie, host });
+            await capture({ url, out, width: options.width, wait: options.wait, cookie, host, scheme: options.scheme });
         } catch (error) {
             console.error(`GAGAL ${url} — ${error.message}`);
         }

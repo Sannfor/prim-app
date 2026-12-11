@@ -43,7 +43,7 @@
                             href="{{ $waLink }}"
                             target="_blank"
                             rel="noopener"
-                            class="prim-btn h-[52px] gap-2 bg-white px-7 !text-brand hover:bg-white/90"
+                            class="prim-btn h-[52px] gap-2 bg-surface px-7 !text-brand hover:bg-surface/90"
                         >
                             <flux:icon.chat-bubble-left-right class="size-5" />
                             Hubungi via WhatsApp
@@ -59,10 +59,10 @@
 
                 {{-- Pratinjau pesan yang akan terkirim --}}
                 <div class="mx-auto w-full max-w-md">
-                    <div class="overflow-hidden rounded-2xl bg-white shadow-brand-sm">
+                    <div class="overflow-hidden rounded-2xl bg-surface shadow-brand-sm">
                         {{-- Kepala bergaya aplikasi pesan, memakai identitas resmi PRIM --}}
-                        <div class="flex items-center gap-3 bg-brand px-4 py-3">
-                            <span class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1">
+                        <div class="flex items-center gap-3 bg-brand-fill px-4 py-3">
+                            <span class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface p-1">
                                 <x-brand-logo size="sm" />
                             </span>
 
@@ -78,7 +78,7 @@
                         </div>
 
                         <div class="flex items-center justify-center bg-canvas px-4 py-2">
-                            <p class="rounded-full bg-white px-3 py-1 text-[10px] text-muted">Hari ini</p>
+                            <p class="rounded-full bg-surface px-3 py-1 text-[10px] text-muted">Hari ini</p>
                         </div>
 
                         <div class="px-4 pt-2 pb-4">
@@ -103,7 +103,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-16">
+    <section class="bg-surface py-16">
         <div class="prim-container">
             <h2 class="font-display text-2xl font-bold text-ink-strong">Yang bisa kami bantu</h2>
 

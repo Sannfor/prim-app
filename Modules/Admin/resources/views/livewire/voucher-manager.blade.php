@@ -14,19 +14,19 @@
 
     {{-- Ringkasan --}}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Total Voucher</p>
             <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $ringkasan['total'] }}</p>
         </div>
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Voucher Aktif</p>
             <p class="mt-1.5 font-display text-2xl font-bold text-status-done-fg">{{ $ringkasan['aktif'] }}</p>
         </div>
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Total Pemakaian</p>
             <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $ringkasan['pemakaian'] }}×</p>
         </div>
-        <div class="rounded-xl bg-white p-5 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Total Potongan Diberikan</p>
             <p class="mt-1.5 font-display text-xl font-bold text-brand">
                 Rp{{ number_format($ringkasan['totalPotongan'], 0, ',', '.') }}
@@ -36,7 +36,7 @@
 
     {{-- Formulir voucher --}}
     @if ($showForm)
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs" wire:key="formulir-voucher">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs" wire:key="formulir-voucher">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <h2 class="font-display text-base font-semibold text-ink-strong">
@@ -147,8 +147,8 @@
                     wire:click="$set('statusFilter', '{{ $nilai }}')"
                     @class([
                         'rounded-full px-3.5 py-1.5 text-sm transition',
-                        'bg-brand text-white' => $statusFilter === $nilai,
-                        'bg-white text-ink hover:bg-brand-soft' => $statusFilter !== $nilai,
+                        'bg-brand-fill text-white' => $statusFilter === $nilai,
+                        'bg-surface text-ink hover:bg-brand-soft' => $statusFilter !== $nilai,
                     ])
                 >
                     {{ $label }}
@@ -158,7 +158,7 @@
     </div>
 
     {{-- Daftar voucher --}}
-    <section class="overflow-hidden rounded-xl bg-white shadow-brand-xs">
+    <section class="overflow-hidden rounded-xl bg-surface shadow-brand-xs">
         <div class="overflow-x-auto">
             <table class="w-full min-w-[900px] text-sm">
                 <thead class="prim-table-head bg-canvas">

@@ -33,7 +33,7 @@
     </head>
     <body class="min-h-screen bg-canvas text-ink antialiased" x-data="{ menuOpen: false }">
         {{-- Bilah navigasi ramping: hanya logo, tautan katalog, dan menu akun --}}
-        <header class="sticky top-0 z-30 border-b border-line-soft bg-white/95 backdrop-blur">
+        <header class="sticky top-0 z-30 border-b border-line-soft bg-surface/95 backdrop-blur">
             <div class="mx-auto flex h-[64px] w-full max-w-[1440px] items-center gap-4 px-5 lg:px-8">
                 <button
                     type="button"
@@ -84,7 +84,7 @@
 
                 <flux:dropdown position="bottom" align="end">
                     <button type="button" class="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 transition hover:bg-canvas">
-                        <span class="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-medium text-white">
+                        <span class="flex size-8 items-center justify-center rounded-full bg-brand-fill text-xs font-medium text-white">
                             {{ $user?->initials() }}
                         </span>
                         <flux:icon.chevron-down class="size-4 text-muted" />
@@ -123,7 +123,7 @@
             <div class="grid gap-6 lg:grid-cols-[264px_minmax(0,1fr)]">
                 {{-- Bilah samping akun --}}
                 <aside
-                    class="fixed inset-y-0 left-0 z-40 w-[264px] min-w-0 overflow-y-auto border-r border-line-soft bg-white p-5 transition-transform lg:sticky lg:top-[80px] lg:z-0 lg:h-fit lg:translate-x-0 lg:rounded-xl lg:border lg:p-4 lg:shadow-brand-xs"
+                    class="fixed inset-y-0 left-0 z-40 w-[264px] min-w-0 overflow-y-auto border-r border-line-soft bg-surface p-5 transition-transform lg:sticky lg:top-[80px] lg:z-0 lg:h-fit lg:translate-x-0 lg:rounded-xl lg:border lg:p-4 lg:shadow-brand-xs"
                     :class="menuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
                 >
                     <div class="flex items-center justify-between lg:hidden">
@@ -139,7 +139,7 @@
                     </div>
 
                     <div class="mt-4 hidden items-center gap-3 rounded-lg bg-canvas p-3 lg:flex">
-                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-medium text-white">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-fill text-xs font-medium text-white">
                             {{ $user?->initials() }}
                         </span>
                         <div class="min-w-0">

@@ -54,7 +54,7 @@
                         </div>
 
                         <p class="mt-3 flex items-center justify-center gap-2 text-sm font-medium">
-                            <span class="flex size-5 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-brand">
+                            <span class="flex size-5 items-center justify-center rounded-full bg-surface text-[11px] font-semibold text-brand">
                                 {{ $step['number'] }}
                             </span>
                             {{ $step['title'] }}
@@ -65,7 +65,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-16">
+    <section class="bg-surface py-16">
         <div class="prim-container">
             <h2 class="text-center font-display text-[26px] font-bold text-ink-strong sm:text-[30px]">
                 Metode Pembayaran
@@ -99,7 +99,7 @@
                     ['title' => 'Selesai', 'desc' => 'Langganan aktif dan masa aktif tercatat pada halaman Langganan Saya, lengkap dengan pengingat sebelum berakhir.'],
                 ] as $index => $detail)
                     <div class="prim-card flex gap-4 p-6">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-fill text-sm font-semibold text-white">
                             {{ $index + 1 }}
                         </span>
                         <div>

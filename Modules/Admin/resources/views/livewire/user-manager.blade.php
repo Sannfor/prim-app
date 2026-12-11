@@ -44,7 +44,7 @@
     </div>
 
     {{-- Tabel pengguna --}}
-    <div class="overflow-x-auto rounded-xl bg-white shadow-brand-xs">
+    <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
         <table class="w-full min-w-[1060px] text-sm">
             <thead class="prim-table-head bg-canvas">
                 <tr>
@@ -98,7 +98,7 @@
                             <flux:dropdown position="bottom" align="start">
                                 <button
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-line-soft bg-white px-2.5 py-1.5 text-xs text-ink transition hover:border-brand hover:text-brand"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-line-soft bg-surface px-2.5 py-1.5 text-xs text-ink transition hover:border-brand hover:text-brand"
                                 >
                                     {{ $user->role->label() }}
                                     <flux:icon.chevron-down class="size-3.5 text-muted" />
@@ -125,7 +125,7 @@
                             <flux:dropdown position="bottom" align="start">
                                 <button
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-line-soft bg-white px-2.5 py-1.5 text-xs text-ink transition hover:border-brand hover:text-brand"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-line-soft bg-surface px-2.5 py-1.5 text-xs text-ink transition hover:border-brand hover:text-brand"
                                 >
                                     <span @class([
                                         'size-2 rounded-full',

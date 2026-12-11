@@ -2,10 +2,10 @@
     <nav class="flex items-center gap-2 text-sm text-muted">
         <a href="{{ route('subscription.index') }}" class="hover:text-brand" wire:navigate>Langganan Saya</a>
         <span>/</span>
-        <span class="font-medium text-zinc-800 dark:text-zinc-200">Perpanjang</span>
+        <span class="font-medium text-ink-strong dark:text-ink-strong">Perpanjang</span>
     </nav>
 
-    <header class="rounded-2xl border border-zinc-200 bg-white p-6 ">
+    <header class="rounded-2xl border border-line-soft bg-surface p-6 ">
         <h1 class="text-2xl font-medium text-ink-strong">Perpanjang {{ $service->name }}</h1>
 
         <p class="mt-2 text-sm text-muted">
@@ -25,7 +25,7 @@
         <h2 class="text-lg font-semibold tracking-tight">Pilih paket perpanjangan</h2>
 
         @if ($plans->isEmpty())
-            <div class="mt-4 rounded-xl border border-dashed border-line bg-white p-10 text-center dark:border-zinc-600 dark:bg-zinc-800">
+            <div class="mt-4 rounded-xl border border-dashed border-line bg-surface p-10 text-center">
                 <p class="font-medium">Belum ada paket aktif</p>
                 <p class="mt-1 text-sm text-muted">Penyedia belum menawarkan paket untuk layanan ini.</p>
             </div>
@@ -35,9 +35,9 @@
                     <article
                         wire:key="renew-{{ $plan->id }}"
                         @class([
-                            'flex flex-col rounded-xl border bg-white p-5 dark:bg-zinc-800',
-                            'border-indigo-500 ring-1 ring-indigo-500' => $plan->id === $subscription->plan_id,
-                            'border-zinc-200 dark:border-zinc-700' => $plan->id !== $subscription->plan_id,
+                            'flex flex-col rounded-xl border bg-surface p-5 ',
+                            'border-brand-surface ring-1 ring-indigo-500' => $plan->id === $subscription->plan_id,
+                            'border-line-soft dark:border-line' => $plan->id !== $subscription->plan_id,
                         ])
                     >
                         @if ($plan->id === $subscription->plan_id)

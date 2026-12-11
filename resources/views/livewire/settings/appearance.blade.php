@@ -9,7 +9,7 @@ new #[Layout('layouts::settings', ['title' => 'Tampilan'])] class extends Compon
 
 <div>
     <x-settings.layout heading="Tampilan" subheading="Pilih tema antarmuka yang paling nyaman untukmu.">
-        <div class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <div class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <flux:radio.group x-data variant="segmented" x-model="$flux.appearance">
                 <flux:radio value="light" icon="sun">Terang</flux:radio>
                 <flux:radio value="dark" icon="moon">Gelap</flux:radio>

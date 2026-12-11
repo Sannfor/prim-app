@@ -16,7 +16,7 @@
     </div>
 
     @if ($transactions->isEmpty())
-        <div class="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div class="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <flux:icon.receipt-percent class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada transaksi</p>
             <p class="mt-1 text-sm text-muted">

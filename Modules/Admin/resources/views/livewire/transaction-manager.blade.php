@@ -25,7 +25,7 @@
                 wire:click="$set('status', '')"
                 @class([
                     'rounded-full px-4 py-1.5 text-sm transition',
-                    'bg-brand text-white' => $status === '',
+                    'bg-brand-fill text-white' => $status === '',
                     'bg-canvas text-ink hover:bg-brand-soft' => $status !== '',
                 ])
             >Semua</button>
@@ -36,7 +36,7 @@
                     wire:click="$set('status', '{{ $value }}')"
                     @class([
                         'rounded-full px-4 py-1.5 text-sm transition',
-                        'bg-brand text-white' => $status === $value,
+                        'bg-brand-fill text-white' => $status === $value,
                         'bg-canvas text-ink hover:bg-brand-soft' => $status !== $value,
                     ])
                 >{{ $label }}</button>
@@ -55,7 +55,7 @@
 
     {{-- Formulir pembagian kode login --}}
     @if ($kredensialTransaksiId)
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs" wire:key="form-kredensial">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs" wire:key="form-kredensial">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <h2 class="font-display text-base font-semibold text-ink-strong">Bagikan Kode Login</h2>
@@ -173,7 +173,7 @@
     @endif
 
     {{-- Tabel pesanan --}}
-    <div class="overflow-x-auto rounded-xl bg-white shadow-brand-xs">
+    <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
         <table class="w-full min-w-[900px] text-sm">
             <thead class="prim-table-head bg-canvas">
                 <tr>

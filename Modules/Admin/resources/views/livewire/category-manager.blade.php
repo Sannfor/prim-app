@@ -11,7 +11,7 @@
     </div>
 
     @if ($categories->isEmpty())
-        <div class="rounded-xl border border-dashed border-line bg-white p-12 text-center">
+        <div class="rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <flux:icon.squares-2x2 class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada kategori</p>
             <p class="mt-1 text-sm text-muted">Tambahkan kategori agar layanan dapat dikelompokkan.</p>
@@ -25,7 +25,7 @@
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="flex size-10 items-center justify-center rounded-lg bg-brand-soft dark:bg-indigo-950">
+                            <span class="flex size-10 items-center justify-center rounded-lg bg-brand-soft dark:bg-brand-soft">
                                 <flux:icon :name="$category->icon ?: 'squares-2x2'" class="size-5 text-brand" />
                             </span>
                             <div>

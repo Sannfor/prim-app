@@ -32,7 +32,7 @@
         <div wire:loading class="text-xs text-muted">Memuat…</div>
     </div>
 
-    <div class="overflow-x-auto rounded-xl bg-white shadow-brand-xs">
+    <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
         <table class="w-full min-w-[860px] text-sm">
             <thead class="prim-table-head bg-canvas">
                 <tr>

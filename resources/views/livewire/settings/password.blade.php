@@ -40,7 +40,7 @@ new #[Layout('layouts::settings', ['title' => 'Password'])] class extends Compon
 
 <div>
     <x-settings.layout heading="Kata Sandi" subheading="Gunakan kata sandi yang panjang dan tidak dipakai di layanan lain.">
-        <form wire:submit="updatePassword" class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <form wire:submit="updatePassword" class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <div class="space-y-5">
                 <div>
                     <label for="update_password_current_password" class="prim-label">Kata Sandi Saat Ini</label>

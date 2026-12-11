@@ -17,7 +17,7 @@
             <div wire:key="metric-{{ $key }}" class="rounded-xl bg-canvas p-5">
                 <div class="flex items-start justify-between gap-3">
                     <p class="text-sm text-muted">{{ $metric['label'] }}</p>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-white">
+                    <span class="flex size-9 items-center justify-center rounded-lg bg-surface">
                         <flux:icon :name="$metric['icon']" class="size-4 text-brand" />
                     </span>
                 </div>
@@ -31,7 +31,7 @@
 
     {{-- Pendapatan + diagram 14 hari --}}
     <div class="grid gap-5 lg:grid-cols-3">
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Pendapatan Bulan Ini</h2>
 
             <p class="mt-3 font-display text-2xl font-bold text-brand">
@@ -56,7 +56,7 @@
             @endif
         </section>
 
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs lg:col-span-2">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs lg:col-span-2">
             <h2 class="font-display text-base font-semibold text-ink-strong">Pesanan 14 Hari Terakhir</h2>
 
             <div class="mt-8 flex h-40 items-end gap-1.5">
@@ -68,7 +68,7 @@
                             {{ $day['count'] }}
                         </span>
                         <div
-                            class="w-full rounded-t bg-brand transition hover:bg-brand-deep"
+                            class="w-full rounded-t bg-brand-fill transition hover:bg-brand-deep"
                             style="height: {{ max(2, $day['height']) }}%"
                             title="{{ $day['label'] }}: {{ $day['count'] }} pesanan"
                         ></div>
@@ -85,7 +85,7 @@
 
     <div class="grid gap-5 lg:grid-cols-2">
         {{-- Komposisi status --}}
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Komposisi Status Pesanan</h2>
 
             <div class="mt-5 space-y-4">
@@ -96,7 +96,7 @@
                             <span class="text-muted">{{ $row['value'] }} · {{ $row['percentage'] }}%</span>
                         </div>
                         <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-canvas">
-                            <div class="h-full rounded-full bg-brand" style="width: {{ max(1, $row['percentage']) }}%"></div>
+                            <div class="h-full rounded-full bg-brand-fill" style="width: {{ max(1, $row['percentage']) }}%"></div>
                         </div>
                     </div>
                 @endforeach
@@ -104,7 +104,7 @@
         </section>
 
         {{-- Produk terlaris --}}
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <h2 class="font-display text-base font-semibold text-ink-strong">Produk Terlaris</h2>
 
             @if ($topServices->isEmpty())
@@ -121,7 +121,7 @@
                             </div>
                             <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-canvas">
                                 <div
-                                    class="h-full rounded-full bg-brand"
+                                    class="h-full rounded-full bg-brand-fill"
                                     style="width: {{ max(2, round(($service->total_transactions / $peak) * 100)) }}%"
                                 ></div>
                             </div>
@@ -139,7 +139,7 @@
 
             <div class="mt-4 space-y-2">
                 @foreach ($expiringSubscriptions as $subscription)
-                    <div wire:key="exp-{{ $subscription->id }}" class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-3 text-sm">
+                    <div wire:key="exp-{{ $subscription->id }}" class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface p-3 text-sm">
                         <span class="font-medium text-ink-strong">{{ $subscription->user->name }}</span>
                         <span class="text-muted">
                             {{ $subscription->plan->service->name }} — {{ $subscription->plan->groupLabel() }}
@@ -152,7 +152,7 @@
     @endif
 
     {{-- Pesanan terbaru --}}
-    <section class="rounded-xl bg-white shadow-brand-xs">
+    <section class="rounded-xl bg-surface shadow-brand-xs">
         <div class="flex items-center justify-between px-6 py-4">
             <h2 class="font-display text-base font-semibold text-ink-strong">Pesanan Terbaru</h2>
             <a href="{{ route('admin.transactions.index') }}" class="text-sm text-brand hover:underline" wire:navigate>

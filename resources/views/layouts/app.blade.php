@@ -23,7 +23,7 @@
                 : config('app.name').' — Aggregator Layanan Premium',
         ])
     </head>
-    <body class="min-h-screen bg-white text-ink antialiased">
+    <body class="min-h-screen bg-surface text-ink antialiased">
         {{-- Navbar publik: latar #D3CFFF sesuai desain Figma --}}
         <header class="relative z-30 bg-brand-surface" x-data="{ open: false }">
             <div class="prim-container flex h-[86px] items-center gap-6">
@@ -77,9 +77,9 @@
                         <flux:dropdown position="bottom" align="end">
                             <button
                                 type="button"
-                                class="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 transition hover:bg-white/40"
+                                class="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 transition hover:bg-surface/40"
                             >
-                                <span class="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-medium text-white">
+                                <span class="flex size-8 items-center justify-center rounded-full bg-brand-fill text-xs font-medium text-white">
                                     {{ auth()->user()->initials() }}
                                 </span>
                                 <span class="hidden text-sm font-medium text-ink sm:block">

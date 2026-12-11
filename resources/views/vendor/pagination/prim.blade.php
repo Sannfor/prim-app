@@ -43,7 +43,7 @@
             @else
                 <a href="{{ $paginator->previousPageUrl() }}" rel="prev" title="Halaman sebelumnya"
                     wire:click.prevent="previousPage"
-                    class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-white text-ink transition hover:border-brand hover:text-brand">
+                    class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-surface text-ink transition hover:border-brand hover:text-brand">
                     <flux:icon.chevron-left class="size-4" />
                 </a>
             @endif
@@ -63,7 +63,7 @@
                             </span>
                         @else
                             <a href="{{ $url }}" wire:click.prevent="gotoPage({{ $page }})"
-                                class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-white text-sm text-ink transition hover:border-brand hover:text-brand">
+                                class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-surface text-sm text-ink transition hover:border-brand hover:text-brand">
                                 {{ $page }}
                             </a>
                         @endif
@@ -75,7 +75,7 @@
             @if ($paginator->hasMorePages())
                 <a href="{{ $paginator->nextPageUrl() }}" rel="next" title="Halaman berikutnya"
                     wire:click.prevent="nextPage"
-                    class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-white text-ink transition hover:border-brand hover:text-brand">
+                    class="flex size-9 items-center justify-center rounded-lg border border-line-soft bg-surface text-ink transition hover:border-brand hover:text-brand">
                     <flux:icon.chevron-right class="size-4" />
                 </a>
             @else

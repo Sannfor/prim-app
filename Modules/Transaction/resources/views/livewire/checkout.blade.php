@@ -30,7 +30,7 @@
 
     {{-- Pemilih paket --}}
     @if ($pilihanPaket->count() > 1)
-        <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h2 class="font-display text-base font-semibold text-ink-strong">Pilih Paket</h2>
@@ -58,7 +58,7 @@
                                 @class([
                                     'rounded-xl border p-3.5 text-left transition',
                                     'border-brand bg-brand-soft' => $opsi->id === $plan->id,
-                                    'border-line-soft bg-white hover:border-brand/50' => $opsi->id !== $plan->id,
+                                    'border-line-soft bg-surface hover:border-brand/50' => $opsi->id !== $plan->id,
                                 ])
                             >
                                 <div class="flex items-start justify-between gap-3">
@@ -101,7 +101,7 @@
     @endif
 
     {{-- Ringkasan paket terpilih --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Paket yang Dipilih</h2>
 
         <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
@@ -135,7 +135,7 @@
     </section>
 
     {{-- Metode pembayaran --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Metode Pembayaran</h2>
         <p class="mt-1 text-sm text-muted">Diproses melalui {{ $gatewayName }}.</p>
 
@@ -168,7 +168,7 @@
     </section>
 
     {{-- Voucher --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Kode Voucher</h2>
         <p class="mt-1 text-xs text-muted">Punya kode promo? Masukkan di sini untuk mendapat potongan.</p>
 
@@ -257,7 +257,7 @@
     </section>
 
     {{-- Ringkasan biaya --}}
-    <section class="rounded-xl bg-white p-6 shadow-brand-xs">
+    <section class="rounded-xl bg-surface p-6 shadow-brand-xs">
         <h2 class="font-display text-base font-semibold text-ink-strong">Ringkasan Biaya</h2>
 
         <dl class="mt-4 space-y-2.5 text-sm">

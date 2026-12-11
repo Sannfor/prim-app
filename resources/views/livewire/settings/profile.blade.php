@@ -72,7 +72,7 @@ new #[Layout('layouts::settings', ['title' => 'Profil'])] class extends Componen
 
 <div>
     <x-settings.layout heading="Profil" subheading="Perbarui nama dan alamat surel akunmu.">
-        <form wire:submit="updateProfileInformation" class="rounded-xl bg-white p-6 shadow-brand-xs">
+        <form wire:submit="updateProfileInformation" class="rounded-xl bg-surface p-6 shadow-brand-xs">
             <div class="grid gap-5 sm:grid-cols-2">
                 <div class="sm:col-span-2">
                     <label for="name" class="prim-label">Nama Lengkap</label>
