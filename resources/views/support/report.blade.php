@@ -82,9 +82,15 @@
                         </div>
 
                         <div class="px-4 pt-2 pb-4">
-                            <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-[#d9fdd3] p-3.5 text-[13px] leading-relaxed whitespace-pre-line text-ink-strong shadow-brand-xs">
+                            {{--
+                                Gelembung pesan meniru tampilan WhatsApp dan sengaja
+                                tetap berlatar hijau muda pada kedua tema. Karena itu
+                                warna teksnya dipatok gelap, bukan memakai token teks
+                                yang berubah menjadi terang pada mode gelap.
+                            --}}
+                            <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-[#d9fdd3] p-3.5 text-[13px] leading-relaxed whitespace-pre-line text-[#111b21] shadow-brand-xs">
 {{ $message }}
-                                <span class="mt-1.5 block text-right text-[10px] text-muted">belum terkirim</span>
+                                <span class="mt-1.5 block text-right text-[10px] text-[#5b6b63]">belum terkirim</span>
                             </div>
 
                             <a

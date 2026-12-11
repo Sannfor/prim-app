@@ -22,10 +22,14 @@
     'class' => 'flex h-[62px] w-full items-center justify-center rounded-lg bg-surface px-4 shadow-brand-xs',
 ]) }}>
     @if ($hasImage)
+        {{--
+            Logo kanal pembayaran berwarna gelap karena dirancang untuk latar
+            putih. Pada mode gelap diberi alas putih tipis agar tetap terbaca.
+        --}}
         <img
             src="{{ asset($relative) }}"
             alt="{{ $name }}"
-            class="max-h-7 w-auto max-w-[80%] object-contain"
+            class="max-h-7 w-auto max-w-[80%] object-contain dark:rounded-md dark:bg-white/95 dark:px-2 dark:py-1"
             loading="lazy"
         >
     @else

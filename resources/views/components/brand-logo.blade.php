@@ -23,7 +23,7 @@
 
     $wordmark = match ($variant) {
         'light' => 'text-white',
-        default => 'text-[#3f3f46]',
+        default => 'text-[#3f3f46] dark:text-ink-strong',
     };
 
     $mark = match ($variant) {

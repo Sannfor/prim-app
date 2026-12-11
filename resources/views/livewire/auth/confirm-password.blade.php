@@ -5,7 +5,7 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
 
-new #[Layout('layouts::auth', ['title' => 'Konfirmasi Password'])] class extends Component {
+new #[Layout('layouts::auth', ['title' => 'Konfirmasi Kata Sandi'])] class extends Component {
     public string $password = '';
 
     /**
@@ -33,7 +33,7 @@ new #[Layout('layouts::auth', ['title' => 'Konfirmasi Password'])] class extends
 }; ?>
 
 <div class="font-auth">
-    <h1 class="font-auth text-[30px] font-bold leading-tight text-brand sm:text-[36px]">Konfirmasi Password</h1>
+    <h1 class="font-auth text-[30px] font-bold leading-tight text-brand sm:text-[36px]">Konfirmasi Kata Sandi</h1>
 
     <p class="mt-2 text-[15px] leading-relaxed text-ink sm:text-base">
         Ini area terproteksi. Masukkan kata sandimu untuk melanjutkan.

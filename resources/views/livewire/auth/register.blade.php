@@ -84,7 +84,7 @@ new #[Layout('layouts::auth', ['title' => 'Daftar', 'cardClass' => 'max-w-[560px
             </div>
 
             <div>
-                <label for="password_confirmation" class="{{ $labelClass }}">Konfirmasi Password</label>
+                <label for="password_confirmation" class="{{ $labelClass }}">Konfirmasi Kata Sandi</label>
                 <input id="password_confirmation" type="password" name="password_confirmation"
                     wire:model="password_confirmation" required autocomplete="new-password"
                     placeholder="Masukkan ulang kata sandi" class="{{ $inputClass }}">

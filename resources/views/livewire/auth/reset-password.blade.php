@@ -88,7 +88,7 @@ new #[Layout('layouts::auth', ['title' => 'Ubah Password', 'cardClass' => 'max-w
             </div>
 
             <div>
-                <label for="password_confirmation" class="prim-label text-ink">Konfirmasi Password Baru</label>
+                <label for="password_confirmation" class="prim-label text-ink">Konfirmasi Kata Sandi Baru</label>
                 <input id="password_confirmation" type="password" name="password_confirmation"
                     wire:model="password_confirmation" required autocomplete="new-password"
                     placeholder="Masukkan lagi password baru" class="{{ $inputClass }}">
