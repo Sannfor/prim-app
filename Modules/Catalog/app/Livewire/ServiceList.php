@@ -61,6 +61,55 @@ class ServiceList extends Component
     public int $perPage = 12;
 
     /**
+     * Isi kolom batas harga maksimum pada panel filter.
+     *
+     * Dipisahkan dari $maxPrice yang bertipe bilangan bulat karena kolom masukan
+     * dapat kosong. Nilai kosong berarti tanpa batas harga.
+     */
+    public string $maxPriceInput = '';
+
+    /**
+     * Apakah panel filter lanjutan sedang terbuka.
+     */
+    public bool $panelFilter = false;
+
+    /**
+     * Buka atau tutup panel filter lanjutan.
+     */
+    public function togglePanelFilter(): void
+    {
+        $this->panelFilter = ! $this->panelFilter;
+    }
+
+    /**
+     * Selaraskan isi kolom harga dengan nilai filter, termasuk ketika halaman
+     * dibuka dari tautan yang sudah membawa parameter maks.
+     */
+    public function mount(): void
+    {
+        $this->maxPriceInput = $this->maxPrice === null ? '' : (string) $this->maxPrice;
+    }
+
+    /**
+     * Terapkan batas harga yang diketik pengguna.
+     */
+    public function updatedMaxPriceInput(string $value): void
+    {
+        $this->maxPrice = $value === '' ? null : max(0, (int) $value);
+        $this->resetPage();
+    }
+
+    /**
+     * Terapkan salah satu pilihan batas harga cepat.
+     */
+    public function pilihHargaMaksimum(?int $nilai): void
+    {
+        $this->maxPrice = $nilai;
+        $this->maxPriceInput = $nilai === null ? '' : (string) $nilai;
+        $this->resetPage();
+    }
+
+    /**
      * Kembalikan ke halaman pertama setiap kali filter berubah.
      */
     public function updated(string $property): void
@@ -75,8 +124,60 @@ class ServiceList extends Component
      */
     public function resetFilters(): void
     {
-        $this->reset(['search', 'category', 'provider', 'maxPrice']);
+        $this->reset(['search', 'category', 'provider', 'maxPrice', 'maxPriceInput']);
         $this->sort = 'terbaru';
+        $this->resetPage();
+    }
+
+    /**
+     * Ringkasan kriteria filter yang sedang aktif.
+     *
+     * Ditampilkan pada halaman katalog agar pengunjung tahu penyaring apa saja
+     * yang sedang berlaku, sebagaimana diminta pada skenario filter harga.
+     *
+     * @return list<array{kunci: string, label: string}>
+     */
+    public function ringkasanFilter(): array
+    {
+        $ringkasan = [];
+
+        if ($this->search !== '') {
+            $ringkasan[] = ['kunci' => 'search', 'label' => 'Kata kunci: "'.$this->search.'"'];
+        }
+
+        if ($this->category !== '') {
+            $nama = Category::query()->where('slug', $this->category)->value('name') ?? $this->category;
+            $ringkasan[] = ['kunci' => 'category', 'label' => 'Kategori: '.$nama];
+        }
+
+        if ($this->provider !== '') {
+            $nama = Provider::query()->where('slug', $this->provider)->value('name') ?? $this->provider;
+            $ringkasan[] = ['kunci' => 'provider', 'label' => 'Penyedia: '.$nama];
+        }
+
+        if ($this->maxPrice !== null) {
+            $ringkasan[] = [
+                'kunci' => 'maxPrice',
+                'label' => 'Harga maks. Rp'.number_format($this->maxPrice, 0, ',', '.'),
+            ];
+        }
+
+        return $ringkasan;
+    }
+
+    /**
+     * Lepas satu kriteria filter dari ringkasan.
+     */
+    public function lepasFilter(string $kunci): void
+    {
+        match ($kunci) {
+            'search' => $this->search = '',
+            'category' => $this->category = '',
+            'provider' => $this->provider = '',
+            'maxPrice' => $this->pilihHargaMaksimum(null),
+            default => null,
+        };
+
         $this->resetPage();
     }
 
@@ -129,12 +230,18 @@ class ServiceList extends Component
             ->active()
             ->withCatalogRelations()
             ->when($this->search !== '', function ($query) {
-                $term = '%'.$this->search.'%';
+                /*
+                 * Karakter % dan _ adalah wildcard pada LIKE. Bila diketik
+                 * pengunjung, keduanya harus diperlakukan sebagai huruf biasa agar
+                 * pencarian "%%%" tidak mengembalikan seluruh layanan.
+                 */
+                $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $this->search);
+                $term = '%'.$escaped.'%';
 
                 $query->where(function ($q) use ($term) {
-                    $q->where('name', 'like', $term)
-                        ->orWhere('tagline', 'like', $term)
-                        ->orWhere('description', 'like', $term);
+                    $q->whereRaw("name LIKE ? ESCAPE '\\'", [$term])
+                        ->orWhereRaw("tagline LIKE ? ESCAPE '\\'", [$term])
+                        ->orWhereRaw("description LIKE ? ESCAPE '\\'", [$term]);
                 });
             })
             ->when($this->category !== '', function ($query) {
@@ -171,6 +278,7 @@ class ServiceList extends Component
             'categories' => Category::query()->withActiveServices()->orderBy('name')->get(),
             'providers' => Provider::query()->withActiveServices()->orderBy('name')->get(),
             'compareSelection' => $this->compareSelection(),
+            'ringkasanFilter' => $this->ringkasanFilter(),
         ]);
     }
 }

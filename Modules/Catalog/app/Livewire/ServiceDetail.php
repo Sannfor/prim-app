@@ -35,7 +35,7 @@ class ServiceDetail extends Component
     /**
      * Nilai rating yang dipilih pada formulir ulasan (1 sampai 5).
      */
-    public int $ratingUlasan = 5;
+    public int $ratingUlasan = 0;
 
     /**
      * Isi ulasan yang sedang ditulis.
@@ -86,10 +86,18 @@ class ServiceDetail extends Component
      */
     private function service(): Service
     {
-        return Service::query()
+        $service = Service::query()
             ->where('slug', $this->serviceSlug)
             ->withCatalogRelations()
             ->firstOrFail();
+
+        /*
+         * Layanan yang dinonaktifkan pengelola tidak boleh dibuka pengunjung,
+         * termasuk lewat tautan lama. Ditampilkan sebagai halaman tidak ditemukan.
+         */
+        abort_unless($service->is_active, 404);
+
+        return $service;
     }
 
     /**

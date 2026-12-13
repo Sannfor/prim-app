@@ -25,14 +25,31 @@
             <flux:icon.arrows-right-left class="mx-auto size-8 text-muted-2" />
             <p class="mt-3 font-medium">Belum ada layanan yang dipilih</p>
             <p class="mx-auto mt-1 max-w-md text-sm text-muted">
-                Pilih layanan dari katalog dengan menekan tombol bandingkan, lalu bandingkan
-                paket, harga, dan fiturnya di sini.
+                Tambahkan minimal dua layanan dari katalog dengan menekan tombol bandingkan,
+                lalu bandingkan paket, harga, dan fiturnya di sini.
             </p>
             <flux:button :href="route('catalog.index')" variant="filled" class="mt-4" wire:navigate>
                 Jelajahi Katalog
             </flux:button>
         </div>
     @else
+        {{--
+            Pemberitahuan bila baru satu layanan dipilih. Perbandingan baru
+            bermakna setelah ada dua layanan, sehingga pengunjung diarahkan
+            menambah satu layanan lagi.
+        --}}
+        @if ($services->count() < 2)
+            <div class="rounded-xl bg-status-wait-bg px-4 py-3">
+                <p class="flex items-start gap-2 text-sm text-status-wait-fg">
+                    <flux:icon.information-circle class="mt-0.5 size-4 shrink-0" />
+                    <span>
+                        Baru satu layanan yang dipilih. Tambahkan minimal dua layanan agar
+                        harga, jumlah paket, dan fiturnya dapat dibandingkan.
+                    </span>
+                </p>
+            </div>
+        @endif
+
         {{-- Tabel perbandingan --}}
         <div class="overflow-x-auto rounded-xl bg-surface shadow-brand-xs">
             <table class="w-full min-w-[40rem] border-collapse text-sm">

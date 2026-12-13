@@ -39,6 +39,136 @@
                 </div>
             </div>
 
+            {{--
+                Panel filter lanjutan: batas harga maksimum dan penyedia.
+                Ditampilkan sebagai panel terpisah agar baris pencarian tetap ringkas.
+            --}}
+            <div class="mt-4">
+                <button
+                    type="button"
+                    wire:click="togglePanelFilter"
+                    @class([
+                        'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition',
+                        'bg-surface text-brand' => $panelFilter,
+                        'bg-surface/20 text-white hover:bg-surface/30' => ! $panelFilter,
+                    ])
+                    aria-expanded="{{ $panelFilter ? 'true' : 'false' }}"
+                >
+                    <flux:icon.adjustments-horizontal class="size-4" />
+                    Filter lanjutan
+                    @if (count($ringkasanFilter) > 0)
+                        <span class="rounded-full bg-brand-fill px-2 py-0.5 text-xs text-white">{{ count($ringkasanFilter) }}</span>
+                    @endif
+                    <flux:icon.chevron-down @class(['size-4 transition', 'rotate-180' => $panelFilter]) />
+                </button>
+            </div>
+
+            @if ($panelFilter)
+                <div class="mt-3 rounded-xl bg-surface p-5 shadow-brand-xs">
+                    <div class="grid gap-5 lg:grid-cols-2">
+                        {{-- Batas harga maksimum --}}
+                        <div>
+                            <label for="harga-maksimum" class="prim-label">Harga maksimum paket</label>
+
+                            <div class="relative">
+                                <span class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted">Rp</span>
+                                <input
+                                    id="harga-maksimum"
+                                    type="number"
+                                    min="0"
+                                    step="1000"
+                                    inputmode="numeric"
+                                    wire:model.live.debounce.600ms="maxPriceInput"
+                                    placeholder="Tanpa batas"
+                                    class="prim-input pl-11"
+                                >
+                            </div>
+
+                            <p class="mt-1.5 text-xs text-muted">
+                                Menampilkan layanan yang memiliki paket aktif dengan harga di bawah batas ini.
+                            </p>
+
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                @foreach ([25000, 50000, 100000] as $batas)
+                                    <button
+                                        type="button"
+                                        wire:key="batas-{{ $batas }}"
+                                        wire:click="pilihHargaMaksimum({{ $batas }})"
+                                        @class([
+                                            'rounded-full px-3 py-1 text-xs font-medium transition',
+                                            'bg-brand-fill text-white' => $maxPrice === $batas,
+                                            'bg-canvas text-ink hover:bg-brand-soft' => $maxPrice !== $batas,
+                                        ])
+                                    >
+                                        ≤ Rp{{ number_format($batas, 0, ',', '.') }}
+                                    </button>
+                                @endforeach
+
+                                <button
+                                    type="button"
+                                    wire:click="pilihHargaMaksimum(null)"
+                                    class="rounded-full px-3 py-1 text-xs font-medium text-muted transition hover:bg-canvas"
+                                >
+                                    Tanpa batas
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- Penyedia --}}
+                        <div>
+                            <label for="penyedia" class="prim-label">Penyedia layanan</label>
+
+                            <select id="penyedia" wire:model.live="provider" class="prim-input">
+                                <option value="">Semua penyedia</option>
+                                @foreach ($providers as $item)
+                                    <option value="{{ $item->slug }}">{{ $item->name }}</option>
+                                @endforeach
+                            </select>
+
+                            <p class="mt-1.5 text-xs text-muted">
+                                Batasi hasil pada layanan yang diterbitkan satu penyedia tertentu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-line-soft pt-4">
+                        <button type="button" wire:click="togglePanelFilter" class="prim-btn h-9 text-sm">
+                            Terapkan filter
+                        </button>
+
+                        @if ($this->hasActiveFilters())
+                            <button type="button" wire:click="resetFilters" class="prim-btn-ghost h-9 text-sm">
+                                Bersihkan semua filter
+                            </button>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
+            {{-- Ringkasan kriteria filter yang sedang aktif --}}
+            @if (count($ringkasanFilter) > 0)
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-white/80">Kriteria aktif:</span>
+
+                    @foreach ($ringkasanFilter as $kriteria)
+                        <span
+                            wire:key="kriteria-{{ $kriteria['kunci'] }}"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink"
+                        >
+                            {{ $kriteria['label'] }}
+                            <button
+                                type="button"
+                                wire:click="lepasFilter('{{ $kriteria['kunci'] }}')"
+                                class="text-muted transition hover:text-status-cancel-fg"
+                                aria-label="Lepas {{ $kriteria['label'] }}"
+                            >
+                                <flux:icon.x-mark class="size-3.5" />
+                            </button>
+                        </span>
+                    @endforeach
+                </div>
+            @endif
+
             {{-- Ringkasan hasil + aksi bandingkan --}}
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <p class="text-sm text-white/90">

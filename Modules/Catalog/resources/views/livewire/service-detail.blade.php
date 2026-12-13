@@ -136,6 +136,7 @@
                 <div class="max-w-xs">
                     <label for="ratingUlasan" class="prim-label">Rating</label>
                     <select id="ratingUlasan" wire:model="ratingUlasan" class="prim-input">
+                        <option value="0" disabled>Pilih rating</option>
                         @foreach ([5, 4, 3, 2, 1] as $nilai)
                             <option value="{{ $nilai }}">{{ str_repeat('★', $nilai) }} ({{ $nilai }})</option>
                         @endforeach
