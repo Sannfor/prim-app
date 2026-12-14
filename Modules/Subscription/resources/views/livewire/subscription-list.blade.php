@@ -143,7 +143,12 @@
                     @endif
 
                     <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line-soft pt-4">
-                        @if ($isActive)
+                        {{--
+                            Tombol perpanjangan juga ditampilkan untuk langganan
+                            yang sudah berakhir, karena pelanggan tetap perlu
+                            memperpanjang masa aktif yang habis.
+                        --}}
+                        @if ($isActive || $subscription->status === \App\Enums\SubscriptionStatus::Expired)
                             <a
                                 href="{{ route('subscription.renew', $subscription->id) }}"
                                 class="prim-btn h-9 text-sm"

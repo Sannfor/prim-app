@@ -1175,3 +1175,32 @@ test('menambah kategori dari halaman kategori menyimpan data', function () {
         ->assertOk()
         ->assertSee('Kategori Baru Uji');
 });
+test('langganan berakhir tetap memiliki tombol perpanjang', function () {
+    /*
+     * Pelanggan dengan langganan kedaluwarsa harus tetap dapat memperpanjang
+     * dari halaman Langganan Saya; sebelumnya tombol hanya tampil untuk
+     * langganan aktif.
+     */
+    $layanan = Service::query()->active()->firstOrFail();
+    $paket = tcPaket($layanan);
+
+    Subscription::factory()->create([
+        'user_id' => $this->pelanggan->id,
+        'plan_id' => $paket->id,
+        'status' => SubscriptionStatus::Expired,
+        'started_at' => now()->subDays(60),
+        'ends_at' => now()->subDays(30),
+    ]);
+
+    // Tab bawaan hanya menampilkan langganan aktif, jadi buka tab kedaluwarsa.
+    $this->actingAs($this->pelanggan)
+        ->get(route('subscription.index', ['tampil' => 'kedaluwarsa']))
+        ->assertOk()
+        ->assertSee('Perpanjang');
+
+    $kedaluwarsa = Subscription::query()->where('user_id', $this->pelanggan->id)->firstOrFail();
+
+    $this->actingAs($this->pelanggan)
+        ->get(route('subscription.index', ['tampil' => 'kedaluwarsa']))
+        ->assertSee(route('subscription.renew', $kedaluwarsa->id), false);
+});
