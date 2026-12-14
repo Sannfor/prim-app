@@ -1114,3 +1114,64 @@ test('21 hak akses berdasarkan peran sesuai test case', function () {
         ->assertOk()
         ->assertDontSee('Manajemen Pengguna');
 });
+
+// ---------------------------------------------------------------------------
+// Keterjangkauan halaman pengelola
+// ---------------------------------------------------------------------------
+
+test('halaman kategori dan penyedia dapat dibuka dari panel pengelola', function () {
+    /*
+     * Komponen kategori dan penyedia berfungsi, tetapi sebelumnya tidak ada
+     * menu yang menautkannya sehingga pengelola tidak dapat menambah kategori
+     * dari antarmuka. Pengujian ini menjaga agar halaman tersebut tetap dapat
+     * dijangkau.
+     */
+    $this->actingAs($this->admin)
+        ->get(route('admin.dashboard'))
+        ->assertOk()
+        ->assertSee(route('admin.categories.index'), false)
+        ->assertSee(route('admin.providers.index'), false);
+
+    // Halaman kategori dapat dibuka dan memuat tombol tambah.
+    $this->actingAs($this->admin)
+        ->get(route('admin.categories.index'))
+        ->assertOk()
+        ->assertSee('Tambah Kategori');
+
+    // Halaman penyedia juga dapat dibuka.
+    $this->actingAs($this->admin)
+        ->get(route('admin.providers.index'))
+        ->assertOk();
+
+    // Halaman produk menautkan kedua halaman pendukung tersebut.
+    $this->actingAs($this->admin)
+        ->get(route('admin.services.index'))
+        ->assertOk()
+        ->assertSee(route('admin.categories.index'), false)
+        ->assertSee(route('admin.providers.index'), false);
+});
+
+test('menambah kategori dari halaman kategori menyimpan data', function () {
+    $this->actingAs($this->admin)
+        ->get(route('admin.categories.index'))
+        ->assertOk();
+
+    Livewire::actingAs($this->admin)
+        ->test(CategoryManager::class)
+        ->call('create')
+        ->assertSet('showModal', true)
+        ->set('name', 'Kategori Baru Uji')
+        ->set('icon', 'film')
+        ->set('description', 'Kategori untuk pengujian')
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertSet('showModal', false);
+
+    expect(Category::query()->where('name', 'Kategori Baru Uji')->exists())->toBeTrue();
+
+    // Nama kategori tampil pada tabel setelah disimpan.
+    $this->actingAs($this->admin)
+        ->get(route('admin.categories.index'))
+        ->assertOk()
+        ->assertSee('Kategori Baru Uji');
+});

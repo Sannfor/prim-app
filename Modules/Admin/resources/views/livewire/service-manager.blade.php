@@ -7,7 +7,22 @@
             </p>
         </div>
 
-        <flux:button wire:click="create" variant="filled" icon="plus">Tambah Layanan</flux:button>
+        <div class="flex flex-wrap items-center gap-2">
+            {{--
+                Layanan membutuhkan kategori dan penyedia. Kedua halaman
+                pengelolaannya ditautkan dari sini agar tidak perlu menghafal
+                alamatnya dan tidak ada langkah yang terlewat.
+            --}}
+            <flux:button :href="route('admin.categories.index')" variant="ghost" icon="tag" wire:navigate>
+                Kategori
+            </flux:button>
+
+            <flux:button :href="route('admin.providers.index')" variant="ghost" icon="building-storefront" wire:navigate>
+                Penyedia
+            </flux:button>
+
+            <flux:button wire:click="create" variant="filled" icon="plus">Tambah Layanan</flux:button>
+        </div>
     </div>
 
     @if ($services->isEmpty())
