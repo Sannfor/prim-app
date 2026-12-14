@@ -98,6 +98,21 @@ foreach ($berkasKomponen as $jalan) {
         $akar.'/resources/views/livewire/'.$awalan.$kebab.'.blade.php',
     ];
 
+    /*
+     * Sebagian view panel penyedia memakai nama berbeda dari kelasnya,
+     * sehingga dipetakan langsung agar tetap ikut diperiksa.
+     */
+    $petaKhusus = [
+        'Modules/Admin/app/Livewire/Provider/ServiceManager.php' => '/Modules/Admin/resources/views/livewire/provider/services.blade.php',
+        'Modules/Admin/app/Livewire/Provider/PlanManager.php' => '/Modules/Admin/resources/views/livewire/provider/plans.blade.php',
+    ];
+
+    foreach ($petaKhusus as $awal => $tujuan) {
+        if (str_ends_with($jalan, $awal)) {
+            $kandidat = [$akar.$tujuan];
+        }
+    }
+
     $view = null;
 
     foreach ($kandidat as $pilihan) {
