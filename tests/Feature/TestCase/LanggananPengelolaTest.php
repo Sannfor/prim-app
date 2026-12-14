@@ -433,8 +433,8 @@ test('TC_PRIM_LGN_001 ringkasan dan kartu langganan tampil sesuai data', functio
         ->assertSee('bg-status-done-bg', false)
         ->assertSee('Langganan ini akan berakhir pada');
 
-    // "Total Langganan" mengikuti daftar yang sedang disaring (bawaan: aktif).
-    expect(lgn_nilai_kartu($html, 'Total Langganan'))->toBe('2');
+    // "Total Langganan" adalah jumlah seluruh langganan pelanggan.
+    expect(lgn_nilai_kartu($html, 'Total Langganan'))->toBe('3');
 
     // Pada tab "Semua" seluruh langganan pelanggan ikut terhitung dan tampil.
     $semua = Livewire::actingAs($this->pelanggan)->test(SubscriptionList::class)->set('filter', 'semua');

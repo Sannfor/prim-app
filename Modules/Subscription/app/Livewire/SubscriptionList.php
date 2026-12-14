@@ -116,6 +116,7 @@ class SubscriptionList extends Component
                 ->where('ends_at', '>', now())->count(),
             'expiringSoonCount' => (clone $all)->where('status', SubscriptionStatus::Active->value)
                 ->whereBetween('ends_at', [now(), now()->addDays(7)])->count(),
+            'totalCount' => (clone $all)->count(),
         ]);
     }
 }

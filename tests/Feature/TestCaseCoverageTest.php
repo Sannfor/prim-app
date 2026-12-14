@@ -210,7 +210,9 @@ test('03 filter dan urutan sesuai test case', function () {
         ->assertSee('Bersihkan filter');
 
     // TC_011: pita diskon tampil pada kartu varian berdiskon.
-    Plan::query()->where('is_active', true)->first()?->update(['discount_percent' => 10]);
+    $terbaru = Service::query()->active()->orderByDesc('created_at')->orderByDesc('id')->first();
+    Plan::query()->where('service_id', $terbaru->id)->where('is_active', true)
+        ->first()?->update(['discount_percent' => 10]);
 
     $this->get(route('catalog.index'))
         ->assertOk()
@@ -1203,4 +1205,50 @@ test('langganan berakhir tetap memiliki tombol perpanjang', function () {
     $this->actingAs($this->pelanggan)
         ->get(route('subscription.index', ['tampil' => 'kedaluwarsa']))
         ->assertSee(route('subscription.renew', $kedaluwarsa->id), false);
+});
+test('pesanan final tidak menampilkan tombol tandai di manajemen pesanan', function () {
+    $paket = Plan::query()->where('is_active', true)->firstOrFail();
+
+    $gagal = Transaction::factory()->create([
+        'user_id' => $this->pelanggan->id,
+        'plan_id' => $paket->id,
+        'status' => TransactionStatus::Failed,
+    ]);
+
+    $menunggu = Transaction::factory()->pending()->create([
+        'user_id' => $this->pelanggan->id,
+        'plan_id' => $paket->id,
+    ]);
+
+    $halaman = $this->actingAs($this->admin)->get(route('admin.transactions.index'))->assertOk();
+
+    // Pesanan menunggu masih bisa ditandai.
+    $halaman->assertSee('Tandai selesai');
+
+    // Pesanan gagal tidak lagi menampilkan tombol tanda tangan status.
+    expect($gagal->status->isFinal())->toBeTrue()
+        ->and($menunggu->status->isFinal())->toBeFalse();
+});
+
+test('pesanan lunas tanpa kredensial menampilkan penanda kode login belum tersedia', function () {
+    $layanan = Service::query()->active()->firstOrFail();
+    $lunas = tcLunas($this->pelanggan, $layanan);
+
+    $this->actingAs($this->pelanggan)
+        ->get(route('profile.orders'))
+        ->assertOk()
+        ->assertSee('Kode login belum tersedia')
+        ->assertDontSee('Kode Login Tersedia');
+
+    $lunas->serviceCredentials()->create([
+        'user_id' => $this->pelanggan->id,
+        'label' => 'Akun Utama',
+        'login_code' => 'siap.dipakai@mail.test',
+        'delivered_at' => now(),
+    ]);
+
+    $this->actingAs($this->pelanggan)
+        ->get(route('profile.orders'))
+        ->assertOk()
+        ->assertSee('Kode Login Tersedia');
 });

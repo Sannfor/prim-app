@@ -252,6 +252,9 @@ new #[Layout('layouts::account')] #[Title('Pesanan Saya')] class extends Compone
                         <a href="{{ route('profile.login-code') }}" class="text-sm font-medium text-brand hover:underline" wire:navigate>
                             Kode Login Tersedia
                         </a>
+                    @elseif ($transaction->status->isSuccessful())
+                        {{-- Pesanan sudah lunas tetapi admin belum membagikan kredensial. --}}
+                        <span class="text-sm text-muted">Kode login belum tersedia</span>
                     @endif
 
                     {{-- Pesan ulang untuk pesanan yang gagal, batal, atau kedaluwarsa --}}

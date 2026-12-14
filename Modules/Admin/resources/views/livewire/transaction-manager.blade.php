@@ -239,7 +239,13 @@
                                             <flux:icon.banknotes class="size-4" />
                                         </button>
                                     @endunless
-                                @else
+                                @elseif (! $transaction->status->isFinal())
+                                    {{--
+                                        Tombol tandai hanya untuk pesanan yang masih
+                                        berjalan. Pesanan gagal, kedaluwarsa, atau
+                                        dibatalkan tidak dapat diubah lagi, sehingga
+                                        tombolnya tidak ditampilkan.
+                                    --}}
                                     <button
                                         type="button"
                                         wire:click="markAsPaid({{ $transaction->id }})"

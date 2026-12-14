@@ -33,7 +33,7 @@
 
         <div class="rounded-xl bg-surface p-5 shadow-brand-xs">
             <p class="text-xs tracking-wide text-muted uppercase">Total Langganan</p>
-            <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $subscriptions->count() }}</p>
+            <p class="mt-1.5 font-display text-2xl font-bold text-ink-strong">{{ $totalCount }}</p>
         </div>
     </div>
 

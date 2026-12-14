@@ -268,7 +268,12 @@ class ServiceList extends Component
                 'price'
             )->orderByDesc('lowest_price'),
             'nama' => $services->orderBy('name'),
-            default => $services->latest(),
+            /*
+             * Urutan bawaan "terbaru" memakai id sebagai penentu kedua agar
+             * hasilnya tetap sama ketika beberapa layanan dibuat pada detik
+             * yang sama (mis. data awal), sehingga halaman tidak berubah-ubah.
+             */
+            default => $services->orderByDesc('created_at')->orderByDesc('id'),
         };
 
         $services = $services->paginate($this->perPage);

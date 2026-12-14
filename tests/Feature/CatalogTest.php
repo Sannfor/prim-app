@@ -25,7 +25,7 @@ test('halaman katalog dapat dibuka tanpa login dan menampilkan layanan aktif', f
 
     $response->assertOk();
 
-    $active = Service::query()->active()->first();
+    $active = Service::query()->active()->orderByDesc('created_at')->orderByDesc('id')->first();
 
     $response->assertSee($active->name);
 });
