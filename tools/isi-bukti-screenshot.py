@@ -71,7 +71,7 @@ for nama_sheet in wb.sheetnames:
             continue
 
         aktual = str(ws.cell(row=r, column=10).value or '').strip()
-        if 'Klik untuk membuka' not in aktual:
+        if 'Klik sel ini untuk membuka' not in aktual:
             aktual = (aktual + ' Klik sel ini untuk membuka screenshot ukuran penuh.').strip()
             ws.cell(row=r, column=10).value = aktual
         ws.cell(row=r, column=10).alignment = Alignment(vertical='top', wrap_text=True)

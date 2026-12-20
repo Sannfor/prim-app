@@ -195,6 +195,16 @@ async function runSpec(spec, options, cookies, cdpStats) {
         await cdp.send('Network.enable');
         await cdp.send('Network.clearBrowserCookies');
 
+        // Paksa tampilan terang: Chrome headless mengikuti mode gelap sistem,
+        // sedangkan bukti pengujian harus memakai tema terang.
+        await cdp.send('Emulation.setEmulatedMedia', {
+            features: [{ name: 'prefers-color-scheme', value: 'light' }],
+        });
+
+        await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+            source: "try { localStorage.setItem('flux.appearance', 'light'); } catch (e) {}",
+        });
+
         const url = new URL(spec.url, options.base);
         let cookie = null;
 
@@ -216,6 +226,9 @@ async function runSpec(spec, options, cookies, cdpStats) {
         await cdp.send('Page.navigate', { url: url.href });
         await cdp.once('Page.loadEventFired', 15000);
         await sleep(spec.wait ?? 1300);
+
+        // Pastikan kelas tema gelap tidak tertinggal pada elemen html.
+        await cdp.send('Runtime.evaluate', { expression: "document.documentElement.classList.remove('dark'); document.documentElement.style.colorScheme = 'light';" });
 
         const pre = await cdp.send('Runtime.evaluate', { expression: PRELUDE, returnByValue: true });
         if (pre?.exceptionDetails) log.push('prelude-error:' + JSON.stringify(pre.exceptionDetails.text));
