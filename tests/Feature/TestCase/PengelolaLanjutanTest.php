@@ -36,7 +36,7 @@ use Modules\Subscription\Livewire\SubscriptionList;
 | Satu pengujian untuk setiap test case pada dokumen resmi:
 |   16 Pengguna dan Peran        — TC_PRIM_USR_001..009
 |   17 Langganan Admin           — TC_PRIM_SUB_001..006
-|   18 Voucher dan Refund        — TC_PRIM_ADM_002..011
+|   18 Voucher dan Refund        — TC_PRIM_ADM_001..011
 |   19 Pengaturan Admin          — TC_PRIM_SET_001..008
 |   20 Panel Penyedia            — TC_PRIM_PNY_001..011
 |   21 Hak Akses                — TC_PRIM_RBC_001..006
@@ -201,7 +201,7 @@ test('TC_PRIM_USR_001 halaman pengguna menampilkan kartu ringkasan dan tabel', f
         ->and(usr_pl_row($html, 'user-'.$suspend->id))->toContain('Suspend');
 });
 
-test('TC_PRIM_USR_004 admin biasa mengubah peran pelanggan menjadi penyedia', function () {
+test('TC_PRIM_USR_002 admin biasa mengubah peran pelanggan menjadi penyedia', function () {
     $admin = usr_pl_admin();
     $pelanggan = User::factory()->create(['name' => 'Calon Penyedia']);
 
@@ -236,7 +236,7 @@ test('TC_PRIM_USR_004 admin biasa mengubah peran pelanggan menjadi penyedia', fu
         ->assertOk();
 });
 
-test('TC_PRIM_USR_005 admin biasa hanya mendapat pilihan pelanggan dan penyedia', function () {
+test('TC_PRIM_USR_003 admin biasa hanya mendapat pilihan pelanggan dan penyedia', function () {
     $admin = usr_pl_admin();
     $pengguna = User::factory()->create(['name' => 'Pengguna Pilihan']);
 
@@ -256,7 +256,7 @@ test('TC_PRIM_USR_005 admin biasa hanya mendapat pilihan pelanggan dan penyedia'
     expect(usr_pl_row($html, 'user-'.$pengguna->id))->toContain('Pelanggan');
 });
 
-test('TC_PRIM_USR_006 super admin mengangkat pelanggan menjadi administrator', function () {
+test('TC_PRIM_USR_004 super admin mengangkat pelanggan menjadi administrator', function () {
     $super = usr_pl_super_admin();
     $pelanggan = User::factory()->create(['name' => 'Kandidat Admin']);
 
@@ -277,7 +277,7 @@ test('TC_PRIM_USR_006 super admin mengangkat pelanggan menjadi administrator', f
         ->assertSee('Dashboard');
 });
 
-test('TC_PRIM_USR_009 sistem menolak admin mengubah peran atau status akunnya sendiri', function () {
+test('TC_PRIM_USR_005 sistem menolak admin mengubah peran atau status akunnya sendiri', function () {
     $admin = usr_pl_admin(['name' => 'Admin Sendiri']);
 
     $ubahPeran = Livewire::actingAs($admin)
@@ -366,7 +366,7 @@ test('TC_PRIM_SUB_001 halaman langganan menampilkan kartu ringkasan dan kolom ta
         ->toContain('—');
 });
 
-test('TC_PRIM_SUB_003 penyaring kondisi langganan menampilkan kelompok yang sesuai', function () {
+test('TC_PRIM_SUB_002 penyaring kondisi langganan menampilkan kelompok yang sesuai', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pelanggan = User::factory()->create();
@@ -425,7 +425,7 @@ test('TC_PRIM_SUB_003 penyaring kondisi langganan menampilkan kelompok yang sesu
     expect($idsSemua)->toEqualCanonicalizing([$aktif->id, $segera->id, $habis->id]);
 });
 
-test('TC_PRIM_SUB_004 sisa hari tujuh hari atau kurang diberi warna peringatan', function () {
+test('TC_PRIM_SUB_003 sisa hari tujuh hari atau kurang diberi warna peringatan', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pelanggan = User::factory()->create();
@@ -451,7 +451,7 @@ test('TC_PRIM_SUB_004 sisa hari tujuh hari atau kurang diberi warna peringatan',
     expect($barisLama)->not->toContain('text-status-wait-fg');
 });
 
-test('TC_PRIM_SUB_005 langganan baru muncul setelah pesanan ditandai berhasil', function () {
+test('TC_PRIM_SUB_004 langganan baru muncul setelah pesanan ditandai berhasil', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pembeli = User::factory()->create(['name' => 'Pembeli Baru']);
@@ -490,7 +490,7 @@ test('TC_PRIM_SUB_005 langganan baru muncul setelah pesanan ditandai berhasil', 
         ->toContain('Aktif');
 });
 
-test('TC_PRIM_SUB_006 kartu perpanjangan otomatis bertambah setelah pelanggan menyalakannya', function () {
+test('TC_PRIM_SUB_005 kartu perpanjangan otomatis bertambah setelah pelanggan menyalakannya', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pelanggan = User::factory()->create(['name' => 'Pelanggan Auto']);
@@ -531,7 +531,7 @@ test('TC_PRIM_SUB_006 kartu perpanjangan otomatis bertambah setelah pelanggan me
 |--------------------------------------------------------------------------
 */
 
-test('TC_PRIM_ADM_002 admin menambah voucher baru', function () {
+test('TC_PRIM_ADM_001 admin menambah voucher baru', function () {
     $admin = usr_pl_admin();
 
     $totalAwal = Livewire::actingAs($admin)
@@ -576,7 +576,7 @@ test('TC_PRIM_ADM_002 admin menambah voucher baru', function () {
     expect($totalAkhir)->toBe($totalAwal + 1);
 });
 
-test('TC_PRIM_ADM_003 admin membuat voucher dengan kode ganda', function () {
+test('TC_PRIM_ADM_002 admin membuat voucher dengan kode ganda', function () {
     $admin = usr_pl_admin();
 
     Voucher::factory()->create([
@@ -598,7 +598,7 @@ test('TC_PRIM_ADM_003 admin membuat voucher dengan kode ganda', function () {
         ->and(Voucher::query()->where('code', 'HEMAT20')->count())->toBe(1);
 });
 
-test('TC_PRIM_ADM_007 admin menghapus voucher yang sudah dipakai', function () {
+test('TC_PRIM_ADM_003 admin menghapus voucher yang sudah dipakai', function () {
     $admin = usr_pl_admin();
 
     $terpakai = Voucher::factory()->create([
@@ -619,7 +619,7 @@ test('TC_PRIM_ADM_007 admin menghapus voucher yang sudah dipakai', function () {
     $komponen->assertSee('TERPAKAI')->assertSee('Nonaktif');
 });
 
-test('TC_PRIM_ADM_009 admin mengembalikan dana penuh', function () {
+test('TC_PRIM_ADM_004 admin mengembalikan dana penuh', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pembeli = User::factory()->create(['name' => 'Pembeli Refund']);
@@ -662,7 +662,7 @@ test('TC_PRIM_ADM_009 admin mengembalikan dana penuh', function () {
         ->and($notifikasi->body)->toContain('Layanan tidak dapat dipakai');
 });
 
-test('TC_PRIM_ADM_011 nominal refund melebihi total atau alasan kosong ditolak', function () {
+test('TC_PRIM_ADM_005 nominal refund melebihi total atau alasan kosong ditolak', function () {
     $admin = usr_pl_admin();
     $paket = usr_pl_paket();
     $pembeli = User::factory()->create();
@@ -792,7 +792,7 @@ test('TC_PRIM_SET_002 admin mengubah informasi pribadi', function () {
         ->and($kepala)->toContain('Admin PRIM Baru');
 });
 
-test('TC_PRIM_SET_004 kolom wajib dikosongkan', function () {
+test('TC_PRIM_SET_003 kolom wajib dikosongkan', function () {
     $admin = usr_pl_admin(['name' => 'Admin Tetap']);
 
     $komponen = Livewire::actingAs($admin)
@@ -807,7 +807,7 @@ test('TC_PRIM_SET_004 kolom wajib dikosongkan', function () {
     expect($komponen->html())->toContain('Admin Tetap');
 });
 
-test('TC_PRIM_SET_007 tab notifikasi menampilkan seluruh pilihan', function () {
+test('TC_PRIM_SET_004 tab notifikasi menampilkan seluruh pilihan', function () {
     $admin = usr_pl_admin();
 
     $komponen = Livewire::actingAs($admin)->test(SettingsNotification::class);
@@ -850,7 +850,7 @@ test('TC_PRIM_SET_007 tab notifikasi menampilkan seluruh pilihan', function () {
         ->and($grup['sistem']['low_stock']['label'])->toBe('Peringatan Stok Rendah');
 });
 
-test('TC_PRIM_SET_008 admin menyimpan preferensi notifikasi', function () {
+test('TC_PRIM_SET_005 admin menyimpan preferensi notifikasi', function () {
     $admin = usr_pl_admin();
 
     Livewire::actingAs($admin)
@@ -1012,7 +1012,7 @@ test('TC_PRIM_PNY_002 penyedia menambah layanan dengan penyedia terkunci', funct
         ->assertSee('Contoh Premium');
 });
 
-test('TC_PRIM_PNY_008 penyedia menghapus paket yang pernah ditransaksikan', function () {
+test('TC_PRIM_PNY_003 penyedia menghapus paket yang pernah ditransaksikan', function () {
     $akun = User::factory()->provider()->create();
     $penyedia = Provider::factory()->create(['user_id' => $akun->id]);
     $kategori = Category::query()->firstOrFail();
@@ -1045,7 +1045,7 @@ test('TC_PRIM_PNY_008 penyedia menghapus paket yang pernah ditransaksikan', func
         ->and($komponen->html())->toContain('Paket Bertransaksi');
 });
 
-test('TC_PRIM_PNY_010 penyedia menghapus layanan yang pernah ditransaksikan', function () {
+test('TC_PRIM_PNY_004 penyedia menghapus layanan yang pernah ditransaksikan', function () {
     $akun = User::factory()->provider()->create();
     $penyedia = Provider::factory()->create(['user_id' => $akun->id]);
     $kategori = Category::query()->firstOrFail();
@@ -1076,7 +1076,7 @@ test('TC_PRIM_PNY_010 penyedia menghapus layanan yang pernah ditransaksikan', fu
         ->and($komponen->html())->toContain('Layanan Bertransaksi');
 });
 
-test('TC_PRIM_PNY_011 penyedia tidak dapat membuka layanan penyedia lain lewat URL', function () {
+test('TC_PRIM_PNY_005 penyedia tidak dapat membuka layanan penyedia lain lewat URL', function () {
     $akunA = User::factory()->provider()->create();
     $penyediaA = Provider::factory()->create(['user_id' => $akunA->id]);
 
@@ -1163,7 +1163,7 @@ test('TC_PRIM_RBC_002 pelanggan mencoba membuka panel penyedia', function () {
         ->assertDontSee('Layanan Saya');
 });
 
-test('TC_PRIM_RBC_004 menu panel penyedia dibatasi', function () {
+test('TC_PRIM_RBC_003 menu panel penyedia dibatasi', function () {
     $akun = User::factory()->provider()->create();
     Provider::factory()->create(['user_id' => $akun->id]);
 
@@ -1192,7 +1192,7 @@ test('TC_PRIM_RBC_004 menu panel penyedia dibatasi', function () {
     expect($kepala)->toContain('Penyedia Layanan');
 });
 
-test('TC_PRIM_RBC_005 menu panel pengelola lengkap', function () {
+test('TC_PRIM_RBC_004 menu panel pengelola lengkap', function () {
     $admin = usr_pl_admin();
 
     $respons = $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
@@ -1232,7 +1232,7 @@ test('TC_PRIM_RBC_005 menu panel pengelola lengkap', function () {
         ->toContain('Keluar');
 });
 
-test('TC_PRIM_RBC_006 pelanggan mengakses pesanan milik pelanggan lain', function () {
+test('TC_PRIM_RBC_005 pelanggan mengakses pesanan milik pelanggan lain', function () {
     $pelangganA = User::factory()->create(['name' => 'Pelanggan A']);
     $pelangganB = User::factory()->create(['name' => 'Pelanggan B']);
     $paket = usr_pl_paket();

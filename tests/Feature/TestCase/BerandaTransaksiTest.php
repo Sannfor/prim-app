@@ -198,7 +198,7 @@ test('TC_PRIM_BRD_001 beranda menampilkan navigasi dan hero', function () {
         ->and($hero)->toContain($ilustrasi);
 });
 
-test('TC_PRIM_BRD_004 beranda menampilkan delapan kartu layanan populer', function () {
+test('TC_PRIM_BRD_002 beranda menampilkan delapan kartu layanan populer', function () {
     $halaman = $this->get(route('home'))->assertOk();
     $html = $halaman->getContent();
 
@@ -249,7 +249,7 @@ test('TC_PRIM_BRD_004 beranda menampilkan delapan kartu layanan populer', functi
     $this->get(route('catalog.index'))->assertOk();
 });
 
-test('TC_PRIM_BRD_006 beranda menampilkan empat keunggulan PRIM', function () {
+test('TC_PRIM_BRD_003 beranda menampilkan empat keunggulan PRIM', function () {
     $halaman = $this->get(route('home'))->assertOk();
     $html = $halaman->getContent();
 
@@ -272,7 +272,7 @@ test('TC_PRIM_BRD_006 beranda menampilkan empat keunggulan PRIM', function () {
     expect(substr_count($bagian, 'prim-card p-6'))->toBe(4);
 });
 
-test('TC_PRIM_BRD_009 panduan menampilkan lima langkah berlangganan', function () {
+test('TC_PRIM_BRD_004 panduan menampilkan lima langkah berlangganan', function () {
     $halaman = $this->get(route('catalog.how-to-subscribe'))->assertOk();
     $html = $halaman->getContent();
 
@@ -298,7 +298,7 @@ test('TC_PRIM_BRD_009 panduan menampilkan lima langkah berlangganan', function (
     }
 });
 
-test('TC_PRIM_BRD_010 panduan menampilkan sebelas metode pembayaran', function () {
+test('TC_PRIM_BRD_005 panduan menampilkan sebelas metode pembayaran', function () {
     $halaman = $this->get(route('catalog.how-to-subscribe'))->assertOk();
     $html = $halaman->getContent();
 
@@ -380,7 +380,7 @@ test('TC_PRIM_DTL_002 jejak navigasi detail mengarah kembali ke katalog', functi
         ->assertSee('Semua Kategori');
 });
 
-test('TC_PRIM_DTL_005 kartu paket menampilkan rincian varian lengkap', function () {
+test('TC_PRIM_DTL_003 kartu paket menampilkan rincian varian lengkap', function () {
     // Spotify Premium memiliki tiga paket aktif dengan durasi berbeda, sehingga
     // harga setara per bulan ikut teruji.
     $layanan = Service::query()->where('slug', 'spotify-premium')->firstOrFail();
@@ -419,7 +419,7 @@ test('TC_PRIM_DTL_005 kartu paket menampilkan rincian varian lengkap', function 
     }
 });
 
-test('TC_PRIM_DTL_007 tombol berlangganan membuka konfirmasi dengan paket terpilih', function () {
+test('TC_PRIM_DTL_004 tombol berlangganan membuka konfirmasi dengan paket terpilih', function () {
     $layanan = Service::query()->where('slug', 'netflix')->firstOrFail();
     $paket = $layanan->plans()->where('is_active', true)->orderBy('price')->get()->last();
 
@@ -447,7 +447,7 @@ test('TC_PRIM_DTL_007 tombol berlangganan membuka konfirmasi dengan paket terpil
         ->assertSee($paket->groupLabel());
 });
 
-test('TC_PRIM_DTL_009 layanan nonaktif tidak dapat dibuka lewat alamat', function () {
+test('TC_PRIM_DTL_005 layanan nonaktif tidak dapat dibuka lewat alamat', function () {
     $nonaktif = Service::factory()->inactive()->create([
         'name' => 'Layanan Nonaktif Uji',
         'slug' => 'layanan-nonaktif-uji',
@@ -500,7 +500,7 @@ test('TC_PRIM_VCH_001 voucher valid memotong total menjadi Rp76.000', function (
     expect(Voucher::query()->where('code', 'PRIM19000')->value('used_count'))->toBe(0);
 });
 
-test('TC_PRIM_VCH_004 kode voucher tidak dikenal ditolak', function () {
+test('TC_PRIM_VCH_002 kode voucher tidak dikenal ditolak', function () {
     $paket = brd_paket(95000);
 
     $komponen = Livewire::actingAs($this->pelanggan)
@@ -524,7 +524,7 @@ test('TC_PRIM_VCH_004 kode voucher tidak dikenal ditolak', function () {
         ->and($html)->not->toContain('Voucher SALAH123');
 });
 
-test('TC_PRIM_VCH_005 voucher yang sudah dipakai pelanggan ditolak', function () {
+test('TC_PRIM_VCH_003 voucher yang sudah dipakai pelanggan ditolak', function () {
     $paket = brd_paket(95000);
 
     Voucher::factory()->fixed(19000)->create([
@@ -549,7 +549,7 @@ test('TC_PRIM_VCH_005 voucher yang sudah dipakai pelanggan ditolak', function ()
     brd_dekat($html, 'Total Pembayaran', 'Rp95.000', 600);
 });
 
-test('TC_PRIM_VCH_007 belanja di bawah minimum ditolak', function () {
+test('TC_PRIM_VCH_004 belanja di bawah minimum ditolak', function () {
     $paket = brd_paket(95000);
 
     Voucher::factory()->fixed(50000)->create([
@@ -573,7 +573,7 @@ test('TC_PRIM_VCH_007 belanja di bawah minimum ditolak', function () {
     brd_dekat($html, 'Total Pembayaran', 'Rp95.000', 600);
 });
 
-test('TC_PRIM_VCH_008 voucher kedaluwarsa dan nonaktif ditolak', function () {
+test('TC_PRIM_VCH_005 voucher kedaluwarsa dan nonaktif ditolak', function () {
     $paket = brd_paket(95000);
 
     Voucher::factory()->expired()->create(['code' => 'LEWAT']);
@@ -643,7 +643,7 @@ test('TC_PRIM_BYR_001 pelanggan membuat pesanan berstatus menunggu pembayaran', 
     brd_kelas($detail->getContent(), 'Menunggu Pembayaran', 'bg-status-wait-bg');
 });
 
-test('TC_PRIM_BYR_005 simulasi berhasil mengaktifkan langganan dan tombol struk', function () {
+test('TC_PRIM_BYR_002 simulasi berhasil mengaktifkan langganan dan tombol struk', function () {
     $paket = brd_paket(95000);
     $pesanan = brd_pesanan($this->pelanggan, $paket, TransactionStatus::Pending);
 
@@ -681,7 +681,7 @@ test('TC_PRIM_BYR_005 simulasi berhasil mengaktifkan langganan dan tombol struk'
     brd_kelas($html, 'Selesai', 'bg-status-done-bg');
 });
 
-test('TC_PRIM_BYR_006 simulasi gagal tidak membuat langganan', function () {
+test('TC_PRIM_BYR_003 simulasi gagal tidak membuat langganan', function () {
     $paket = brd_paket(95000);
     $pesanan = brd_pesanan($this->pelanggan, $paket, TransactionStatus::Pending);
 
@@ -709,7 +709,7 @@ test('TC_PRIM_BYR_006 simulasi gagal tidak membuat langganan', function () {
     brd_kelas($html, 'Gagal', 'bg-status-cancel-bg');
 });
 
-test('TC_PRIM_BYR_007 pembayaran lewat batas waktu ditolak dan pesanan kedaluwarsa', function () {
+test('TC_PRIM_BYR_004 pembayaran lewat batas waktu ditolak dan pesanan kedaluwarsa', function () {
     $paket = brd_paket(95000);
 
     // Pesanan menunggu pembayaran yang batas 24 jamnya sudah terlewati.
@@ -755,7 +755,7 @@ test('TC_PRIM_BYR_007 pembayaran lewat batas waktu ditolak dan pesanan kedaluwar
     brd_kelas($kedaluwarsa->getContent(), 'Kedaluwarsa', 'bg-status-cancel-bg');
 });
 
-test('TC_PRIM_BYR_008 struk digital memuat seluruh rincian pembayaran', function () {
+test('TC_PRIM_BYR_005 struk digital memuat seluruh rincian pembayaran', function () {
     $paket = brd_paket(95000);
 
     Voucher::factory()->fixed(15000)->create(['code' => 'STRUK15']);
@@ -899,7 +899,7 @@ test('TC_PRIM_PSN_002 tab menunggu pembayaran menyaring pesanan', function () {
     expect(substr_count($komponen->html(), 'rounded-xl bg-surface p-5 shadow-brand-xs'))->toBe(1);
 });
 
-test('TC_PRIM_PSN_004 pelanggan membatalkan pesanan yang belum dibayar', function () {
+test('TC_PRIM_PSN_003 pelanggan membatalkan pesanan yang belum dibayar', function () {
     $paket = brd_paket(95000);
     $pesanan = brd_pesanan($this->pelanggan, $paket, TransactionStatus::Pending);
 
@@ -930,7 +930,7 @@ test('TC_PRIM_PSN_004 pelanggan membatalkan pesanan yang belum dibayar', functio
         ->and($kartu)->toContain('bg-status-cancel-bg');
 });
 
-test('TC_PRIM_PSN_005 riwayat transaksi tersaring dan membuka detail', function () {
+test('TC_PRIM_PSN_004 riwayat transaksi tersaring dan membuka detail', function () {
     $paket = brd_paket(95000);
 
     $lama = brd_pesanan($this->pelanggan, $paket, TransactionStatus::Paid);
@@ -971,7 +971,7 @@ test('TC_PRIM_PSN_005 riwayat transaksi tersaring dan membuka detail', function 
         ->assertSee($baru->order_code);
 });
 
-test('TC_PRIM_PSN_007 lonceng notifikasi bertambah setelah pembayaran', function () {
+test('TC_PRIM_PSN_005 lonceng notifikasi bertambah setelah pembayaran', function () {
     $paket = brd_paket(95000);
     $pesanan = brd_pesanan($this->pelanggan, $paket, TransactionStatus::Pending);
 

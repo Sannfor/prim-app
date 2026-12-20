@@ -292,7 +292,7 @@ test('TC_PRIM_PCR_002 pencarian mencocokkan tagline dan deskripsi layanan', func
         ->toContain($layananDeskripsi->id);
 });
 
-test('TC_PRIM_PCR_004 kata kunci tidak menemukan layanan', function () {
+test('TC_PRIM_PCR_003 kata kunci tidak menemukan layanan', function () {
     $komponen = Livewire::test(ServiceList::class)
         ->set('search', 'zzxxqq123')
         ->assertSee('Tidak ada layanan yang cocok')
@@ -304,7 +304,7 @@ test('TC_PRIM_PCR_004 kata kunci tidak menemukan layanan', function () {
         ->assertDontSee('Netflix');
 });
 
-test('TC_PRIM_PCR_006 pencarian digabung dengan filter kategori', function () {
+test('TC_PRIM_PCR_004 pencarian digabung dengan filter kategori', function () {
     $musik = Category::query()->where('slug', 'musik')->firstOrFail();
     $bundling = akun_layanan('bundling-hemat-6k');
 
@@ -328,7 +328,7 @@ test('TC_PRIM_PCR_006 pencarian digabung dengan filter kategori', function () {
         ->and($hasil->pluck('category_id')->unique()->values()->all())->toBe([$musik->id]);
 });
 
-test('TC_PRIM_PCR_008 pencarian dengan karakter khusus tidak error dan tidak menjalankan skrip', function () {
+test('TC_PRIM_PCR_005 pencarian dengan karakter khusus tidak error dan tidak menjalankan skrip', function () {
     foreach (['<script>alert(1)</script>', '%%%'] as $kunci) {
         $komponen = Livewire::test(ServiceList::class)
             ->set('search', $kunci)
@@ -397,7 +397,7 @@ test('TC_PRIM_FLT_002 pengurutan harga terendah', function () {
     expect($hasil->first()->lowestPrice())->toBe($termurah);
 });
 
-test('TC_PRIM_FLT_007 pengunjung membatasi harga maksimum', function () {
+test('TC_PRIM_FLT_003 pengunjung membatasi harga maksimum', function () {
     $komponen = Livewire::test(ServiceList::class)
         ->call('togglePanelFilter')
         ->assertSet('panelFilter', true)
@@ -431,7 +431,7 @@ test('TC_PRIM_FLT_007 pengunjung membatasi harga maksimum', function () {
     $komponen->assertDontSee($terlaluMahal->name);
 });
 
-test('TC_PRIM_FLT_009 kombinasi filter tanpa hasil', function () {
+test('TC_PRIM_FLT_004 kombinasi filter tanpa hasil', function () {
     $komponen = Livewire::test(ServiceList::class)
         ->set('category', 'musik')
         ->set('search', 'zzxxqq123')
@@ -443,7 +443,7 @@ test('TC_PRIM_FLT_009 kombinasi filter tanpa hasil', function () {
     expect($komponen->viewData('services')->total())->toBe(0);
 });
 
-test('TC_PRIM_FLT_011 penanda diskon dan preorder pada kartu layanan', function () {
+test('TC_PRIM_FLT_005 penanda diskon dan preorder pada kartu layanan', function () {
     $berdiskon = Service::factory()->create([
         'name' => 'Pita Diskon Uji',
         'slug' => 'pita-diskon-uji',
@@ -518,7 +518,7 @@ test('TC_PRIM_BDG_001 pengunjung menambahkan layanan ke daftar perbandingan', fu
     expect(substr_count($komponen->html(), 'title="Lepas dari perbandingan"'))->toBe(2);
 });
 
-test('TC_PRIM_BDG_003 menampilkan tabel perbandingan', function () {
+test('TC_PRIM_BDG_002 menampilkan tabel perbandingan', function () {
     $chatgpt = akun_layanan('chatgpt-plus');
     $netflix = akun_layanan('netflix');
 
@@ -569,7 +569,7 @@ test('TC_PRIM_BDG_003 menampilkan tabel perbandingan', function () {
         ->assertSee('Rp47.500');
 });
 
-test('TC_PRIM_BDG_004 nilai terbaik disorot', function () {
+test('TC_PRIM_BDG_003 nilai terbaik disorot', function () {
     $buatLayanan = function (string $nama, string $slug, int $harga, int $perangkat, int $hari): Service {
         $layanan = Service::factory()->create(['name' => $nama, 'slug' => $slug]);
 
@@ -614,7 +614,7 @@ test('TC_PRIM_BDG_004 nilai terbaik disorot', function () {
         ->assertSee('12 Bulan');
 });
 
-test('TC_PRIM_BDG_005 perbandingan dibatasi maksimal empat layanan', function () {
+test('TC_PRIM_BDG_004 perbandingan dibatasi maksimal empat layanan', function () {
     $ids = Service::query()->active()->orderBy('id')->pluck('id')->take(4)->values();
 
     expect($ids)->toHaveCount(4);
@@ -640,7 +640,7 @@ test('TC_PRIM_BDG_005 perbandingan dibatasi maksimal empat layanan', function ()
         ->assertDispatched('toast-show', slots: ['text' => 'Maksimal 4 layanan dapat dibandingkan sekaligus.']);
 });
 
-test('TC_PRIM_BDG_006 perbandingan kurang dari dua layanan', function () {
+test('TC_PRIM_BDG_005 perbandingan kurang dari dua layanan', function () {
     $satu = Service::query()->active()->orderBy('id')->firstOrFail();
 
     $this->withSession(['compare' => [$satu->id]]);

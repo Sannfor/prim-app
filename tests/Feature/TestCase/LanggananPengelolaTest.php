@@ -320,7 +320,7 @@ test('TC_PRIM_KDL_003 pesanan lunas tanpa kredensial ditandai belum tersedia', f
     expect(ServiceCredential::query()->where('transaction_id', $lunas->id)->count())->toBe(0);
 });
 
-test('TC_PRIM_KDL_005 notifikasi kode login siap ditandai dibaca dan mengarah ke halaman kode login', function () {
+test('TC_PRIM_KDL_004 notifikasi kode login siap ditandai dibaca dan mengarah ke halaman kode login', function () {
     $layanan = lgn_layanan('Layanan Notifikasi LGN');
     $paket = lgn_paket($layanan);
     $pesanan = lgn_pesanan($this->pelanggan, $paket, TransactionStatus::Paid);
@@ -355,7 +355,7 @@ test('TC_PRIM_KDL_005 notifikasi kode login siap ditandai dibaca dan mengarah ke
         ->assertViewHas('unreadCount', 0);
 });
 
-test('TC_PRIM_KDL_006 kredensial pelanggan lain tidak terlihat', function () {
+test('TC_PRIM_KDL_005 kredensial pelanggan lain tidak terlihat', function () {
     $pelangganB = User::factory()->create(['name' => 'Pelanggan B LGN']);
 
     $layananA = lgn_layanan('Layanan Milik A LGN');
@@ -489,7 +489,7 @@ test('TC_PRIM_LGN_002 tab penyaring hanya menampilkan langganan sesuai kondisiny
         ->assertDontSee('Kedaluwarsa');
 });
 
-test('TC_PRIM_LGN_006 perpanjangan menyambung masa aktif sebelumnya', function () {
+test('TC_PRIM_LGN_003 perpanjangan menyambung masa aktif sebelumnya', function () {
     $this->travelTo(Carbon::parse('2026-12-10 09:00:00'));
 
     $layanan = lgn_layanan('Layanan Perpanjang LGN');
@@ -545,7 +545,7 @@ test('TC_PRIM_LGN_006 perpanjangan menyambung masa aktif sebelumnya', function (
         ->assertSee('Berakhir '.$baru->ends_at->copy()->translatedFormat('d M Y'));
 });
 
-test('TC_PRIM_LGN_008 memperpanjang langganan berakhir dimulai dari tanggal pembayaran', function () {
+test('TC_PRIM_LGN_004 memperpanjang langganan berakhir dimulai dari tanggal pembayaran', function () {
     $this->travelTo(Carbon::parse('2026-12-14 10:00:00'));
 
     $layanan = lgn_layanan('Layanan Berakhir LGN');
@@ -612,7 +612,7 @@ test('TC_PRIM_LGN_008 memperpanjang langganan berakhir dimulai dari tanggal pemb
         ->assertSee('Berakhir '.$baru->ends_at->copy()->translatedFormat('d M Y'));
 });
 
-test('TC_PRIM_LGN_009 mengaktifkan perpanjangan otomatis pada kartu langganan', function () {
+test('TC_PRIM_LGN_005 mengaktifkan perpanjangan otomatis pada kartu langganan', function () {
     $layanan = lgn_layanan('Layanan Auto Renew LGN');
     $paket = lgn_paket($layanan);
 
@@ -799,7 +799,7 @@ test('TC_PRIM_DSH_003 komposisi status, produk terlaris, dan pesanan terbaru tam
         ->assertSee($batal->order_code);
 });
 
-test('TC_PRIM_DSH_006 kartu ringkasan laporan memuat pembanding bulan sebelumnya', function () {
+test('TC_PRIM_DSH_004 kartu ringkasan laporan memuat pembanding bulan sebelumnya', function () {
     $layanan = lgn_layanan('Layanan Laporan LGN');
     $paket = lgn_paket($layanan, 150000, 30, 'Paket Laporan');
 
@@ -868,7 +868,7 @@ test('TC_PRIM_DSH_006 kartu ringkasan laporan memuat pembanding bulan sebelumnya
         ->assertSee('Pembatalan Bulan Ini');
 });
 
-test('TC_PRIM_DSH_007 insight bulan ini menampilkan pertumbuhan dan pembatalan', function () {
+test('TC_PRIM_DSH_005 insight bulan ini menampilkan pertumbuhan dan pembatalan', function () {
     $layanan = lgn_layanan('Layanan Insight LGN');
     $paket = lgn_paket($layanan, 150000, 30, 'Paket Insight');
 
@@ -982,7 +982,7 @@ test('TC_PRIM_ORD_001 halaman manajemen pesanan memuat kartu ringkasan dan kolom
         ->assertSee($menunggu->order_code);
 });
 
-test('TC_PRIM_ORD_004 menandai pesanan berhasil membentuk langganan', function () {
+test('TC_PRIM_ORD_002 menandai pesanan berhasil membentuk langganan', function () {
     $layanan = lgn_layanan('Layanan Tandai LGN');
     $paket = lgn_paket($layanan, 99000, 30, 'Paket Tandai');
 
@@ -1029,7 +1029,7 @@ test('TC_PRIM_ORD_004 menandai pesanan berhasil membentuk langganan', function (
         ->and(lgn_nilai_kartu($setelah->html(), 'Menunggu'))->toBe('0');
 });
 
-test('TC_PRIM_ORD_006 penandaan ulang pesanan berstatus final ditolak sistem', function () {
+test('TC_PRIM_ORD_003 penandaan ulang pesanan berstatus final ditolak sistem', function () {
     $layanan = lgn_layanan('Layanan Final LGN');
     $paket = lgn_paket($layanan, 45000, 30, 'Paket Final');
 
@@ -1079,7 +1079,7 @@ test('TC_PRIM_ORD_006 penandaan ulang pesanan berstatus final ditolak sistem', f
         ->and(Subscription::query()->where('transaction_id', $kedaluwarsa->id)->exists())->toBeFalse();
 });
 
-test('TC_PRIM_ORD_007 admin membagikan kode login dan pembeli diberi tahu', function () {
+test('TC_PRIM_ORD_004 admin membagikan kode login dan pembeli diberi tahu', function () {
     $layanan = lgn_layanan('Layanan Kode Admin LGN');
     $paket = lgn_paket($layanan, 65000, 30, 'Paket Kode');
     $lunas = lgn_pesanan($this->pelanggan, $paket, TransactionStatus::Paid);
@@ -1134,7 +1134,7 @@ test('TC_PRIM_ORD_007 admin membagikan kode login dan pembeli diberi tahu', func
         ->assertSee('Kode Login Tersedia');
 });
 
-test('TC_PRIM_ORD_010 halaman pemantauan pembayaran memuat kartu ringkasan dan tabel', function () {
+test('TC_PRIM_ORD_005 halaman pemantauan pembayaran memuat kartu ringkasan dan tabel', function () {
     $layanan = lgn_layanan('Layanan Pembayaran LGN');
     $paket = lgn_paket($layanan, 100000, 30, 'Paket Bayar');
 
@@ -1265,7 +1265,7 @@ test('TC_PRIM_LYN_002 kategori tanpa nama ditolak dengan pesan validasi', functi
     $komponen->assertSee(__('validation.required', ['attribute' => 'nama kategori']));
 });
 
-test('TC_PRIM_LYN_006 admin menambah layanan dan layanan tampil di katalog publik', function () {
+test('TC_PRIM_LYN_003 admin menambah layanan dan layanan tampil di katalog publik', function () {
     $penyedia = lgn_penyedia('Penyedia Layanan Baru LGN');
     $kategori = Category::factory()->create(['name' => 'Kategori Layanan Baru LGN']);
 
@@ -1314,7 +1314,7 @@ test('TC_PRIM_LYN_006 admin menambah layanan dan layanan tampil di katalog publi
         ->pluck('id'))->toContain($layanan->id);
 });
 
-test('TC_PRIM_LYN_008 layanan nonaktif tersimpan tetapi tidak tampil di katalog publik', function () {
+test('TC_PRIM_LYN_004 layanan nonaktif tersimpan tetapi tidak tampil di katalog publik', function () {
     $penyedia = lgn_penyedia('Penyedia Nonaktif LGN');
     $kategori = Category::factory()->create(['name' => 'Kategori Nonaktif LGN']);
 
@@ -1360,7 +1360,7 @@ test('TC_PRIM_LYN_008 layanan nonaktif tersimpan tetapi tidak tampil di katalog 
     $this->get(route('catalog.show', $layanan->slug))->assertNotFound();
 });
 
-test('TC_PRIM_LYN_012 admin mengubah harga dan menonaktifkan paket', function () {
+test('TC_PRIM_LYN_005 admin mengubah harga dan menonaktifkan paket', function () {
     $layanan = lgn_layanan('Layanan Paket LGN');
     $tetap = lgn_paket($layanan, 30000, 30, 'Paket Tetap LGN');
     $diubah = lgn_paket($layanan, 60000, 30, 'Paket Diubah LGN');
