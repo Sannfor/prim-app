@@ -58,7 +58,7 @@ GAMBAR = {
 folder_thumb = prim / 'storage' / 'app' / 'bukti-tc'
 folder_thumb.mkdir(parents=True, exist_ok=True)
 
-tinggi_target = 300
+tinggi_target = 480
 
 for nomor, berkas in GAMBAR.items():
     if not berkas.exists():
@@ -119,9 +119,9 @@ for nama_sheet in wb.sheetnames:
             img = XLImage(str(berkas))
             w, h = img.width, img.height
             # Skala tampilan: tinggi 210 px, lebar maksimal 320 px.
-            tinggi = 210
+            tinggi = 300
             lebar = int(w * tinggi / h)
-            lebar = min(lebar, 320)
+            lebar = min(lebar, 400)
             tinggi = int(lebar * h / w)
 
             penanda = AnchorMarker(col=11, colOff=0, row=r - 1, rowOff=0)
