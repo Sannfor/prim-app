@@ -189,6 +189,12 @@ async function runSpec(spec, options, cookies, cdpStats) {
     const cdp = await Cdp.attach(tab.webSocketDebuggerUrl);
     const log = [];
 
+    cdp.listeners.push((msg) => {
+        if (msg.method === 'Page.javascriptDialogOpening') {
+            cdp.send('Page.handleJavaScriptDialog', { accept: true }).catch(() => {});
+        }
+    });
+
     try {
         await cdp.send('Page.enable');
         await cdp.send('Runtime.enable');
