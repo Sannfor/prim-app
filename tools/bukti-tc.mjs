@@ -246,6 +246,14 @@ async function runSpec(spec, options, cookies, cdpStats) {
             await sleep(spec.stepWait ?? options.stepWait);
         }
 
+        // Simpan teks halaman untuk audit isi bukti.
+        try {
+            const isiHalaman = await cdp.send('Runtime.evaluate', { expression: 'document.body ? document.body.innerText : ""', returnByValue: true });
+            const folderTeks = resolve(options.outdir, '..', 'bukti-tc-txt');
+            mkdirSync(folderTeks, { recursive: true });
+            writeFileSync(resolve(folderTeks, `${spec.id}.txt`), isiHalaman?.result?.value ?? '');
+        } catch { /* abaikan */ }
+
         // Ukur tinggi dokumen lalu sesuaikan viewport agar full page tertangkap.
         const metrics = await cdp.send('Page.getLayoutMetrics');
         const size = metrics.cssContentSize ?? metrics.contentSize;
